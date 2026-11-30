@@ -1,0 +1,552 @@
+\documentclass{article}
+\usepackage[left=3cm, right=3cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage[most]{tcolorbox}
+\setlength{\parindent}{0pt}
+
+\title{Maxwell Hanks (50365432)\\
+Mathematical Analysis - MATH2400,\\
+Semester 1, 2026\\
+Assignment 2\\
+Due Friday April 17, 4:00pm
+}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{itemize}
+\item The assignment has 5 questions with multiple items per question.
+\item MATH7400 students (master's) need to complete all items.
+\item {\bf MATH2400 students will only be marked on items not marked as MATH7400}.
+\item The weighting is uniform across items:
+\begin{itemize}
+\item MATH2400: 15 items, each worth $100/15 \approx 6.67$ points.
+\item MATH7400: 20 items, each worth $100/20 = 5$ points.
+\end{itemize}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+\newpage
+\subsection*{Question 1 (series)}
+
+Determine whether or not the following series are convergent. Justify your answer. You may use without proof the fact that $\displaystyle\lim_{n\to\infty}\Big(1 - \frac{1}{n}\Big)^n = e^{-1}$.
+
+\begin{enumerate}
+\item[\textbf{(a)}]
+$\displaystyle \sum_{n=1}^\infty \frac{1}{n^n}$\
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 1a.]
+Let us use the root test, let $\sum_{n=1}^\infty x_n$ be a series and $L = \limsup_{n\to \infty} |x_n|^{1/n}$. If $L<1$, the sum converges absolutely, else, if $L>1$, the sum diverges.
+
+For the series $x_n = \frac{1}{n^n}$, then:
+$$L=\limsup_{n\to \infty}\left| \frac{1}{n^n}\right|^{1/n}$$
+$$L=\limsup_{n\to\infty} \frac{1^{1/n}}{(n^n)^{1/n}} = \limsup_{n\to\infty} \frac{1}{n}$$
+$$\therefore L = 0$$
+Since $L<1$, according to the root test, the series is absolutely convergent.
+\end{tcolorbox}
+
+
+
+
+
+
+ \item[\textbf{(b)}]
+$\displaystyle \sum_{n=1}^\infty \frac{n^2}{2^n}$
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 1b.]
+Let us use the ratio test, let $\sum_{n=1}^\infty x_n$ be a series with $x_n\neq0, \ \forall n \in \mathbb{N}$ such that $L = \lim_{n\to\infty} \frac{|x_{n+1}|}{|x_n|}$ exists. If $L<1$, the sum converges absolutely, else, if $L>1$, the sum diverges.
+
+For $x_n = \frac{n^2}{2^n}$, let $x_{n+1} = \frac{(n+1)^2}{2^{n+1}}$. Hence:
+$$L=\lim_{n\to\infty} \left( \frac{(n+1)^2}{2^{n+1}} \cdot \frac{2^n}{n^2} \right)$$
+$$= \lim_{n\to\infty} \left( \left( 1 + \frac{1}{n} \right)^2 \cdot \frac{1}{2} \right)$$
+
+As $n\to\infty$, $\frac{1}{n} \to 0$
+$$\therefore L = (1+0)^2 \cdot \frac{1}{2}= \frac{1}{2}$$
+
+Since $L=\frac{1}{2}<1$, according to the ratio test, the series is absolutely convergent.
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+
+\newpage
+\item[\textbf{(c)}]
+$\displaystyle \sum_{n=1}^\infty \frac{n+1}{n^2+1}$
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 1c.]
+Let us observe that as $n\to\infty$, the $(+1)$ term becomes insignificant, hence:
+$$x_n = \frac{n+1}{n^2+1} \approx \frac{n}{n^2}=\frac{1}{n}$$
+Let us use the limit comparison test \textbf{(Ex. 2.5.11)}, if $a_n>0$ and $b_n>0$ for all $n$, and $0<\lim_{n\to\infty} \frac{a_n}{b_n} < \infty$, then either $\sum_{n=1}^\infty a_n$ and $\sum_{n=1}^\infty b_n$ both converge or both diverge. Let $a_n=\frac{n+1}{n^2+1}$ and $b_n = \frac{1}{n}$.
+
+$$L=\lim_{n\to\infty} \frac{a_n}{b_n} = \lim_{n\to\infty} \left( \frac{n+1}{n^2+1} / \frac{1}{n}\right)$$
+$$=\lim_{n\to\infty} \frac{n(n+1)}{n^2+1}$$
+$$=\lim_{n\to\infty} \frac{n^2+n}{n^2+1}$$
+Divide by $n^2$:
+$$= \lim_{n\to\infty} \frac{1+1/n}{1+1/n^2}= \frac{1+0}{1+0}=1$$
+
+The limit comparison test states that if $0<L<\infty$, both series either converge or diverge together. The series $\sum \frac{1}{n}$ is the harmonic series, which is a divergent series, hence the series $\sum_{n=1}^\infty\frac{n+1}{n^2+1}$ also diverges.
+
+\end{tcolorbox}
+
+
+
+
+
+
+
+
+\item[\textbf{(d)}]
+$\displaystyle \sum_{n=1}^\infty \left(\frac{n}{n+1}\right)^{n^2}$
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 1d.]
+Let us use the root test. For the series $x_n = \left(\frac{n}{n+1}\right)^{n^2}$, then:
+$$L=\limsup_{n\to\infty} \left|\left(\frac{n}{n+1}\right)^{n^2}\right|^{1/n}$$
+$$= \limsup_{n\to\infty} \left(\frac{n}{n+1}\right)^n$$
+Divide by $n$:
+$$L = \limsup_{n\to\infty} \left( \frac{1}{1+\frac{1}{n}}\right)^n = \limsup_{n\to\infty} \frac{1^n}{\left(1+\frac{1}{n}\right)^n} = \limsup_{n\to\infty} \left(1-\frac{1}{n}\right)^n$$
+As stated, $\lim_{n\to\infty} \left(1-\frac{1}{n}\right)^n = e^{-1}$, hence, 
+$$L = e^{-1} \approx 0.3679$$
+Since $L = e^{-1} < 1$, the series is absolutely convergent.
+\end{tcolorbox}
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\subsection*{Question 2 (convergence with $\varepsilon$-$\delta$ limit definition)}
+
+Use the $\varepsilon$-$\delta$ definition directly to prove the following.
+
+\begin{enumerate}
+\item[\textbf{(a)}] $\lim_{x\to 3} x^2-2  = 7$.
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2a.]
+To begin, $\forall \varepsilon>0, \exists \delta > 0$ such that if $0<|x-c|<\delta$, then $|f(x)-L|<\varepsilon$.
+
+\textbf{Scratch work}:
+$$|f(x)-L|=|(x^2-2)-7|=|x^2-9|=|x+3||x-3|$$
+
+Since $0<|x-3|<\delta$, we must bound $|x+3|$, so, restrict $\delta \le 1$
+$$\therefore -\delta <|x-c|<\delta$$
+$$-1<|x-3|<1$$
+$$2<x<4$$
+If $2<x<4$, maximum value of $|x+3|$ is when $x$ approaches 4. Hence,
+$$|x+3||x-3| < 7|x-3| < \varepsilon \implies |x-3|<\frac{\varepsilon}{7}$$
+
+\begin{proof}
+For all $\varepsilon>0$, set $\delta=\min(1, \frac{\varepsilon}{7})$. 
+
+Assume for all $x$, $0<|x-3|<\delta$, we must show $|(x^2-2)-7|<\varepsilon$.
+
+$$|(x^2-2)-7| = |x^2-9|=|x+3||x-3| < 7 \left( \frac{\varepsilon}{7} \right) = \varepsilon$$
+\end{proof}
+\end{tcolorbox}
+
+
+
+
+
+\item[\textbf{(b)}] $\lim_{x \to 1} \frac{x+1}{x^2+3} = \frac{1}{2}$.
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2b.]
+
+To begin, $\forall \varepsilon>0, \exists \delta > 0$ such that if $0<|x-c|<\delta$, then $|f(x)-L|<\varepsilon$.
+
+\textbf{Scratch work}:
+$$|f(x)-L| = \left| \frac{x+1}{x^2+3} - \frac{1}{2} \right| = \left| \frac{2(x+1)}{2(x^2+3)} - \frac{(x^2+3)}{2(x^2+3)} \right| = \left| \frac{2(x+1)-(x^2+3)}{2(x^2+3)} \right|$$
+$$= \left| \frac{2x+2-x^2-3}{2(x^2+3)} \right| = \left| \frac{-(x^2-2x+1)}{2(x^2+3)} \right| = \left| - \frac{(x-1)^2}{2(x^2+3)} \right| = \frac{|x-1|^2}{2(x^2+3)}$$
+
+Since $x^2\ge0, \ \forall x\in \mathbb{R}$, the minimum of $x^2+3$ is $3$, hence:
+
+$$2(x^2+3)\ge 2(0+3) = 6$$
+This gives an upper bound for the fraction:
+$$\frac{|x-1|^2}{2(x^2+3)} \le \frac{|x-1|^2}{6} < \varepsilon \implies |x-1|<\sqrt{6\varepsilon}$$
+
+\begin{proof}
+For all $\varepsilon>0$, set $\delta=\sqrt{6\varepsilon}$.
+
+Assume for all $x$, $0<|x-1|<\delta$, we must show $\left| \frac{x+1}{x^2+3} - \frac{1}{2} \right|< \varepsilon$.
+
+$$\left| \frac{x+1}{x^2+3} - \frac{1}{2} \right|=\left| - \frac{(x-1)^2}{2(x^2+3)} \right| = \frac{|x-1|^2}{2(x^2+3)} < \frac{\delta^2}{6} = \frac{\sqrt{6\varepsilon}^2}{6} = \frac{6\varepsilon}{6}=\varepsilon$$
+\end{proof}
+\end{tcolorbox}
+
+
+
+
+
+\item[\textbf{(c)}] $\lim_{x \to -2} f(x) = -8$ where
+\[
+f(x) =
+\begin{cases}
+0 & \text{for}~ x=-2, \\
+x^3 & \text{otherwise}.
+\end{cases}
+\]
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2c.]
+To begin, $\forall \varepsilon > 0, \exists \delta > 0$ such that if $0 <|x-c|< \delta$, then $|f(x)-L|<\varepsilon$.
+
+\textbf{Scratch work}:
+$$|f(x)-L| = |x^3-(-8)| =|x^3+8|=|x+2||x^2-2x+4|$$
+Since $|x-c|=|x+2|$, we must bound $|x^2-2x+4|$. Suppose we pick $\delta \le 1$, $|x+2|< 1 \implies -1<x+2<1$, hence $-3<x<-1$. To find the maximum value of $|x^2-2x+4|$ over $(-3,-1)$, set $x$ as each bound.
+
+If $x=-3, |x^2-2x+4|=19$
+
+If $x=-1, |x^2-2x+4|=7$
+
+Hence, to ensure $19|x+2|<\varepsilon$, let $|x+2|<\frac{\varepsilon}{19}$
+
+\begin{proof}
+For all $\varepsilon> 0$, set $\delta = \min(1, \frac{\varepsilon}{19})$.
+
+Assume for all $x$, $0<|x+2|<\delta$, we must show that $|x^3+8|<\varepsilon$.
+
+$$|x^3-(-8)|=|x^3+8|=|x+2||x^2-2x+4|<\left(\frac{\varepsilon}{19}\right)\cdot 19 = \varepsilon$$
+\end{proof}
+
+\end{tcolorbox}
+
+
+
+
+
+
+\item[\textbf{(d)}] $\lim_{x \to 4} \sqrt{x} = 2$.
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2d.]
+To begin, $\forall \varepsilon > 0, \exists \delta > 0$ such that if $0 <|x-c|< \delta$, then $|f(x)-L|<\varepsilon$.
+
+\textbf{Scratch work}:
+$$|f(x)-L| = |\sqrt x - 2| = \left|\frac{(\sqrt x - 2)(\sqrt x + 2)}{\sqrt x + 2}\right|=\left| \frac{x-4}{\sqrt x + 2}\right| = \frac{|x-4|}{|\sqrt x + 2|}$$
+Suppose we pick $\delta \le 1$, $x-4< 1 \implies 3 < x < 5$ and hence $\sqrt 3 + 2 < \sqrt x + 2 < \sqrt 5 + 2$
+Since $\sqrt x + 2 > \sqrt 3 + 2$, then hence $\sqrt x + 2 > 2$. 
+
+$$|\sqrt x-2| = \frac{|x-4|}{|\sqrt x + 2|} < \frac{|x-4|}{2}$$
+
+\begin{proof}
+For all $\varepsilon> 0$, set $\delta = \min(1, 2\varepsilon)$.
+
+Assume for all $x$, $0<|x-4|<\delta$, we must show that $|\sqrt x - 2|<\varepsilon$.
+$$|\sqrt x - 2| = \left|\frac{(\sqrt x - 2)(\sqrt x + 2)}{\sqrt x + 2}\right|= \frac{|x-4|}{\sqrt x + 2} < \frac{|x-4|}{2}<\frac{2\varepsilon}{2} = \varepsilon$$
+\end{proof}
+\end{tcolorbox}
+\newpage
+
+
+
+
+
+
+\item[\textbf{(e)}] $\displaystyle\lim_{x \to 2} \frac{x^3-8}{x-2} = 12$.
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2e.]
+To begin, $\forall \varepsilon > 0, \exists \delta > 0$ such that if $0 <|x-c|< \delta$, then $|f(x)-L|<\varepsilon$.
+
+\textbf{Scratch work}:
+
+$$|f(x)-L| = \left|\frac{x^3-8}{x-2} - 12\right| = \left|\frac{(x-2)(x^2+2x+4)}{x-2}-12\right| = |x^2+2x+4-12|$$
+$$= |x^2+2x-8|=|x-2||x+4|$$
+Suppose we pick $\delta \le 1$, $|x-2|<1 \implies 1<x<3$ then $5 < x+4<7$, hence $|x+4|<7$.
+For $|x-2||x+4|<\varepsilon$, then $|x-2|<\frac{\varepsilon}{7}$.
+
+\begin{proof}
+For all $\varepsilon>0$, set $\delta = \min (1, \frac{\varepsilon}{7})$.
+
+Assume for all $x$, $0<|x-2|<\delta$, we must show $\left|\frac{x^3-8}{x-2} - 12\right|<\varepsilon$.
+$$\left|\frac{x^3-8}{x-2} - 12\right|= |x^2+2x-8|=|x-2||x+4| < \left(\frac{\varepsilon}{7}\right)\cdot7 = \varepsilon$$
+\end{proof}
+\end{tcolorbox}
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection*{Question 3 (no limit with $\varepsilon$-$\delta$ limit definition)}
+
+Use the $\varepsilon$-$\delta$ definition directly to prove the following,
+
+\begin{enumerate}
+\item[\textbf{(a)}] There is no limit for $f(x) = \frac{x-1}{|x-1|}$ at $x=1$.
+%
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 3a.]
+\begin{proof}
+Let us use proof by contradiction:
+
+Suppose $\lim_{x\to 1} \frac{x-1}{|x-1|}=L$ for some $L$.
+
+Let $\varepsilon=1$, if the limit exists, there must be a $\delta > 0$ such that for all $x$, $0<|x-1|<\delta \implies |f(x)-L|<1$.
+
+\vspace{5pt}
+
+Let us consider two points, some arbitrary $x_1,x_2$ such that $x_1 > 1$, $x_2 < 1$.
+
+\vspace{5pt}
+
+Let $x_1$ be given, $1<x_1<1+\delta$, this implies $f(x_1)=1$, $|1-L|<1 \implies 0 < L < 2$.
+
+\vspace{5pt}
+
+Let $x_2$ be given, $1-\delta<x_2<1$, this implies $f(x_2)=-1$, $|-1-L|<1 \implies -2 < L < 0$.
+
+\vspace{5pt}
+
+Since the limit must be strictly greater than and strictly less than 0, this is a contradiction, therefore no $L$ can satisfy the $\varepsilon$-$\delta$ condition as $x\to1$. Hence, the limit does not exist.
+
+\end{proof}
+\end{tcolorbox}
+\newpage
+\item[\textbf{(b)}] There is no limit for $f(x) = \cos\!\big(\frac{1}{x}\big)$ at $x=0$.
+%
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 3b.]
+\begin{proof}
+Let us use proof by contradiction: 
+
+Suppose $\lim_{x\to 0} \cos(\frac{1}{x})=L$ for some $L$.
+
+Let $\varepsilon=\frac{1}{2}$. According to our assumption, there exists $\delta>0$ such that for all $x$, if $0<|x|<\delta$ then $|\cos(\frac{1}{x})-L|< \frac{1}{2}$.
+
+\vspace{5pt}
+
+Let $x_1 = \frac{1}{2n\pi}$, as $n\to \infty, x_1 \to 0$. Choose $n$ large enough such that $0<x_1<\delta$. 
+
+Then, $f(x_1) = \cos(2n\pi)=1$
+
+\vspace{5pt}
+
+Let $x_2 = \frac{1}{(2n+1)\pi}$. Similarly, choose $n$ large enough such that $0<x_2 <\delta$. 
+
+Then, $f(x_2) = \cos((2n+1)\pi) = -1$
+
+\vspace{5pt}
+
+Since both $0 < x_1,x_2<\delta$, the assumption requires both $|1-L| <\frac{1}{2}$ and $|-1-L| < \frac{1}{2}$.
+Using triangle inequality:
+
+$$|f(x_1)-f(x_2)| = |1-(-1)| = 2$$
+However,
+$$|1-(-1)| = |(1-L)+(L+1)| \le |1-L|+|L+1|$$
+$$2< \frac{1}{2} + \frac{1}{2}$$
+$$2 < 1$$
+
+Contradiction, therefore no $L$ can satisfy $\varepsilon$-$\delta$ condition as $x\to0$. Hence, the limit does not exist.
+\end{proof}
+\end{tcolorbox}
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\subsection*{Question 4 (continuity)}
+
+\begin{enumerate}
+\item[\textbf{(a)}] For each of the functions in items (a)--(e) of Question 2, determine if the function is continuous at the point where the limit was evaluated. If it is not continuous, determine whether the discontinuity is removable. Justify your answers using the definition of continuity.
+%
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4a.]
+Let us define a continuous function $f(x)$ at a point $x=c$ by the following conditions:
+\begin{enumerate}
+    \item $f(c)$ is defined
+    \item $\lim_{x\to c} f(x)$ exists
+    \item $\lim_{x\to c} f(x)=f(c)$
+\end{enumerate}
+
+If the limit exists, but does not equal the function value (or function is undefined at that point), discontinuity is removable.
+
+\vspace{5pt}
+
+\textbf{2a.} $\lim_{x\to 3} x^2-2  = 7$
+\begin{enumerate}
+    \item $f(3) = 3^2-2=7$, hence defined.
+    \item $\lim_{x\to 3} x^2-2  = 7$ hence the limit exists
+    \item Since $\lim_{x\to 3} x^2-2 = f(3)=7$, the function is continuous.
+\end{enumerate}
+
+\textbf{2b.} $\lim_{x \to 1} \frac{x+1}{x^2+3} = \frac{1}{2}$
+\begin{enumerate}
+    \item $f(1) = \frac{(1)+1}{(1)^2+3} = \frac{1}{2}$, hence defined.
+    \item $\lim_{x \to 1} \frac{x+1}{x^2+3} = \frac{1}{2}$ hence the limit exists
+    \item Since $\lim_{x \to 1} \frac{x+1}{x^2+3} = f(1) = \frac{1}{2}$, the function is continuous.
+\end{enumerate}
+
+\textbf{2c.} $\lim_{x \to -2} f(x) = -8$ where $f(x) =
+\begin{cases}
+0 & \text{for}~ x=-2, \\
+x^3 & \text{otherwise}.
+\end{cases}$
+\begin{enumerate}
+    \item $f(-2) = 0$ as stated in the function.
+    \item A limit exists since $\lim_{x \to -2} f(x) = -8$
+    \item $\lim_{x \to -2} f(x) \neq f(-2)$ since $-8\neq0$, hence, the function is not continuous, however it has removable discontinuity, because the limit exists.
+\end{enumerate}
+
+
+\textbf{2d.} $\lim_{x \to 4} \sqrt{x} = 2$
+\begin{enumerate}
+    \item $f(4) = \sqrt 4 = 2$, hence defined.
+    \item $\lim_{x \to 4} \sqrt{x} = 2$ hence the limit exists
+    \item Since $\lim_{x \to 4} \sqrt{x} = 2 = f(4) = 2$, the function is continuous.
+\end{enumerate}
+
+\textbf{2e.} $\lim_{x \to 2} \frac{x^3-8}{x-2} = 12$
+\begin{enumerate}
+    \item $f(2) = \frac{(2)^3-8}{(2)-2} = \frac{0}{0}$, hence undefined at $f(2)$.
+    \item While the limit exists ($12$), the first condition of continuity fails.
+    \item Since $f(2)$ does not exist, it cannot equal the limit, hence this function is not continuous, this is removable discontinuity since it is discontinuous only at $x=2$, but can be "filled" by defining $f(2)=12$ by the limit.
+\end{enumerate}
+
+\newpage
+ \end{tcolorbox}
+\item[\textbf{(b)}] For each of the functions in items (a)--(e) of Question 2, determine the maximal domain of definition (this can be ${\mathbb R}$ or some subset). Then determine the subset of that domain where the function is continuous. In each case, use the sequential definition of the limit to justify your answer.
+%
+
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4b(a).]
+A function $f:D\to\mathbb{R}$ is continuous at a point $c\in D$ if and only if for every sequence $(x_n)_{n=1}^\infty$ in $D$ such that $\lim_{n\to\infty} x_n=c$, the sequence of function values converges to $f(c)$, i.e., $\lim_{n\to\infty} f(x_n)=f(c)$.
+
+\vspace{5pt}
+
+\textbf{2a.} $\lim_{x\to 3} x^2-2  = 7$
+
+Both the maximal domain of definition and subset where continuous is $\mathbb{R}$, since polynomials have a domain of $\mathbb{R}$.
+
+Justification: Let $c\in\mathbb{R}$ be an arbitrary point in the domain, and let $(x_n)_{n=1}^\infty$ be any sequence s.t. $x_n \to c$. Since $\lim_{n\to\infty} x_n = c$, it also follows that $\lim_{n\to\infty} x_n^2 = c^2$ hence:
+$$\lim_{n\to\infty} f(x_n) = \lim_{n\to\infty} (x_n^2-2)=c^2-2=f(c)$$
+Hence $f$ is continuous on $\mathbb{R}$.
+\end{tcolorbox}
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4b(b).]
+
+\textbf{2b.} $\lim_{x \to 1} \frac{x+1}{x^2+3} = \frac{1}{2}$
+
+The maximal domain of definition is $\mathbb{R}$, since $x^2+3\ge3 > 0$ for all $x$, hence the denominator is never 0. The subset where continuous is also $\mathbb{R}$.
+
+Justification: Let $c\in \mathbb{R}$ and let $(x_n)_{n=1}^\infty$ be a sequence s.t. $x_n \to c$. Since $\lim_{n\to\infty} x_n = c$, both $\lim_{n\to\infty} (x_n+1) = c+1$, $\lim_{n\to\infty} (x^2_n + 3) = c^2 + 3$ hold by sequential limit theorem. Since $c^2+3 \neq 0$, then:
+$$\lim_{n\to\infty} f(x_n) = \lim_{n\to\infty} \frac{x_n+1}{x_n^2+3} = \frac{c+1}{c^2+3}=f(c)$$
+Hence $f$ is continuous on all $\mathbb{R}$.
+\end{tcolorbox}
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4b(c).]
+\textbf{2c.} $\lim_{x \to -2} f(x) = -8$ where $f(x) =
+\begin{cases}
+0 & \text{for}~ x=-2, \\
+x^3 & \text{otherwise}.
+\end{cases}$
+
+The maximal domain of definition is $\mathbb{R}$, however the subset where continuous is $\mathbb{R}\setminus \{-2\}$. While the function is a polynomial, there is removable discontinuity.
+
+Justification: Continuity can be determined at $x\neq-2$ and $x=-2$
+
+\vspace{5pt}
+
+\textbf{Case 1}: Let $c\in\mathbb{R}\setminus \{-2\}$ and let $(x_n)_{n=1}^\infty$ be a sequence such that $x_n \to c$. 
+
+$\exists N$ s.t. $\forall n > N, x\neq -2$. For these terms $f(x_n) = x_n^3$. By sequential limit theorem, $x_n^3 \to c^3 = f(c)$, thus $f$ is continuous everywhere except at $-2$.
+
+\textbf{Case 2}: For $x=-2$, there exists a sequence $x_n$ s.t. $(x_n)_{n=1}^\infty \to -2$ but $f(x)$ does not converge to $f(-2)$. Let $x_n=-2+\frac{1}{n}$, in which $x_n\to -2, \ \forall n \ge 1$, however,
+$$\lim_{n\to\infty} f(x_n) = \lim_{n\to\infty} \left( -2 + \frac{1}{n}\right)^3 = (-2)^3=-8$$
+By definition, $f(-2)=0$, but $-8\neq 0$, hence $f(x_n)$ does not converge to $f(-2)$.
+
+Hence $f$ is continuous on $\mathbb{R}\setminus \{2\}$.
+\end{tcolorbox}
+\newpage
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4b(d).]
+
+\textbf{2d.} $\lim_{x \to 4} \sqrt{x} = 2$
+
+The maximal domain and subset where continuous is $[0,\infty)$. This is because $\sqrt x$ is undefined for $x<0$.
+
+Justification: Let $c\in[0,\infty)$ and let $(x_n)_{n=1}^\infty$ be a sequence such that $x_n \to c$.
+
+\vspace{5pt}
+
+If $c=0$, $x_n \to 0$. For any $\varepsilon>0$, $\exists N$ s.t. $\forall n>N, \ x_n < \varepsilon^2$. This implies that since $x_n\ge 0$, $\sqrt{x_n} < \varepsilon$, thus $\sqrt{x_n} \to 0 = f(0)$.
+
+\vspace{5pt}
+
+If $c>0$, we can evaluate $|f(x_n)-f(c)|$ as
+$$|\sqrt{x_n} - \sqrt{c}| = \left|\frac{(\sqrt{x_n} - \sqrt{c})(\sqrt{x_n}+\sqrt{c})}{\sqrt{x_n} + \sqrt{c}}\right| = \frac{|x_n-c|}{\sqrt{x_n} + \sqrt{c}} \le \frac{|x_n-c|}{\sqrt c}$$
+Since $x_n \to c$, $|x_n-c|\to 0$. By Squeeze, $|\sqrt{x_n} - \sqrt{c}|\to 0$, meaning $f(x_n)\to \sqrt c = f(c)$.
+
+Hence $f$ is continuous on $[0,\infty)$
+\end{tcolorbox}
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4b(e).]
+\textbf{2e.} $\lim_{x \to 2} \frac{x^3-8}{x-2} = 12$
+
+The maximal domain of definition and subset where continuous is $\mathbb{R} \setminus \{2\}$, since the function is strictly undefined at $x=2$.
+
+Justification: Let $c\in\mathbb{R} \setminus \{2\}$ and $(x_n)_{n=1}^\infty$ be a sequence such that $x_n \to c$. Since $x_n$ is in the domain, $x_n \neq 2$ for all $n$. By limit theorems: $\lim_{n\to\infty} (x_n^3 - 8) = c^3 - 8$ and $\lim_{n\to\infty} (x_n-2) = c-2$. Because $c\in\mathbb{R} \setminus \{2\}$, $c-2 \neq 0$. Hence:
+$$\lim_{n\to\infty} f(x_n) = \lim_{n\to\infty} \frac{x_n^3 - 8}{x_n - 2} = \frac{c^3 - 8}{c-2} = f(c)$$
+
+Hence, the function is continuous on $\mathbb{R} \setminus \{2\}$
+
+\end{tcolorbox}
+\end{enumerate}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\subsection*{Question 5 (properties of continuity)}
+\begin{enumerate}
+\item[\textbf{(a)}] Let $f(x)$ be a continuous function on all of ${\mathbb R}$ and assume that $|f(x)| \le 4$ for all $x \in {\mathbb R}$. Prove that the equation
+\[
+x + f(x) = 5,
+\]
+has at least one solution.
+%
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 5a.]
+\begin{proof}
+Let us define a new function $g: \mathbb R \to \mathbb R$, such that $g(x) = x+f(x)-5$. Since both $f(x)$ and $x-5$ are continuous on all of $\mathbb R$, $g(x)$ must be continuous on $\mathbb R$. A solution to $g(x)$ exists iff there exists some $c\in \mathbb R$ such that $g(c) = 0$.
+
+\vspace{5pt}
+
+The Intermediate Value Theorem states, let $g:[a,b] \to \mathbb R$ be a continuous function. Suppose $y\in \mathbb R$ is such that $g(a) < y < g(b)$ or $g(a) > y > g(b)$, then there exists a $c\in (a,b)$ such that $g(c) = y$. In this instance, we want to find $a,b$ such that $g(a)< 0$, $g(b)>0$. We are given $|f(x)|\le 4$, which implies $-4\le f(x) \le 4$ for all $x \in \mathbb R$.
+
+\vspace{5pt}
+
+To find $a$ s.t. $g(a) < 0$, let $x=0 \implies g(0) = 0 + f(0) - 5$. Since $f(x)\le 4, f(0) < 0$.
+
+To find $b$ s.t. $g(b) > 0$, let $x=10 \implies g(10) = 10+f(10)-5$. Since $f(x) \ge -4, f(10) > 0$.
+
+\vspace{5pt}
+
+Hence, there exists $c\in[0,10]$ such that $g(c)=0$ since $g(0)< 0$, $g(10)>0$, therefore, there exists at least one solution to $x+f(x)=5$.
+
+\end{proof}
+\end{tcolorbox}
+\item[\textbf{(b)}] Let $f \colon [0,1] \to [0,1]$ be a continuous function. Prove that there exists a point $c \in [0,1]$ such that $f(c) = c$. (Such a point is called a \textbf{fixed point} of $f$.)
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 5b.]
+\begin{proof}
+Let $g(x)$ be a function defined on the interval $[0,1]$ such that $g(x) =f(x)-x$. Since $f(x)$ and $x$ is continuous on the interval, $g(x)$ must also be continuous. 
+
+\vspace{5pt}
+
+Since the codomain is also $[0,1]$, for any $x\in [0,1]$, then $0\le f(x) \le 1$.
+
+\vspace{5pt}
+
+For $x=0, g(0) = f(0)-0 = f(0)$. Since $f(0)\in[0,1], g(0)\ge 0$.
+
+For $x=1, g(1) = f(1)-1$. Since $f(1)\in[0,1], g(1)\le 0$.
+
+\vspace{5pt}
+
+There are two cases for $g(x)$ over $[0,1]$:
+\begin{enumerate}
+    \item If $g(0)=0$ or $g(1)=0$, the fixed point is at a boundary
+    \item If $g(0) > 0$ and $g(1) < 0$, $g$ is a continuous function that changes sign over $[0,1]$
+\end{enumerate}
+
+According to IVT, if a continuous function $g$ takes on values of opposite signs over the interval, there exists a $c\in (0,1)$ such that $g(c)=0$, hence $g(c) = f(c)-c = 0$, therefore, $f(c) = c$.
+\end{proof}
+\end{tcolorbox}
+\end{enumerate}
+
+\end{document}

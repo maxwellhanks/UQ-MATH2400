@@ -1,0 +1,586 @@
+\documentclass{article}
+\usepackage[left=3cm, right=3cm, top=3cm, bottom=3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage[most]{tcolorbox}
+\setlength{\parindent}{0pt}
+
+\title{Maxwell Hanks (50365432)\\
+Mathematical Analysis - MATH2400,\\
+Semester 1, 2026\\
+Assignment 1\\
+Due Friday March 20, 4:00pm
+}
+\date{}
+
+\begin{document}
+
+
+\maketitle
+
+
+
+\begin{itemize}
+\item The assignment has 5 questions with multiple items per question.
+\item MATH7400 students (master's) need to complete all items.
+\item {\bf MATH2400 students will only be marked on items not marked as MATH7400}.
+\item The weighting is uniform across items:
+\begin{itemize}
+\item MATH2400: 18 items, each worth $100/18 \approx 5.56$ points.
+\item MATH7400: 23 items, each worth $100/23 \approx 4.35$ points.
+\end{itemize}
+\end{itemize}
+
+
+
+\vspace{10pt}
+{\bf Note: There was a final question (Question 6) dealing with series, yet this question was removed and is now part of Assignment 2.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\subsection*{Question 1 (inequalities)}
+
+\vspace{10pt}
+\textbf{(a)}
+Prove the reverse triangle inequality: $\big| |x| - |y| \big| \le |x-y|$.
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 1a.]
+\begin{proof}
+Let us apply the standard triangle inequality: $|x+y|\le|x|+|y|$. $x$ can be expressed as the sum of $(x-y)$ and $y$
+$$|x|=|(x-y)+y|\le |x-y|+|y|$$
+Subtracting $|y|$ from both sides:
+\begin{equation}
+    |x|-|y|\le|x-y|
+\end{equation}
+
+Similarly, applying the same principles, $y$ can be expressed as the sum of $(y-x)$ and $x$ which obtains $|y|-|x|\le|y-x|$. Multiplying both sides by (-1):
+\begin{equation}
+    -(|x|-|y|)\le|x-y|
+\end{equation}
+
+Combining equations (1) and (2) implies $\pm (|x|-|y|)\le|x-y|$, and hence implies $\big||x|-|y|\big|\le|x-y|$.
+\end{proof}
+\end{tcolorbox}
+
+\vspace{10pt}
+\textbf{(b)}
+Prove that for all $x \ge -1$ and $n \in \mathbb{N}$,
+\[
+(1+x)^n \ge 1 + nx.
+\]
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 1b.]
+\begin{proof}
+This proof can be completed via mathematical induction:
+
+\textbf{Base Case:} Let $n=1$, LHS: $(1+x)^1 = 1+x$, RHS: $1+(1)x=1+x$. LHS = RHS, hence base case holds.
+
+\textbf{Inductive hypothesis:} Assume statement holds true for $k\in\mathbb{N}$:
+\[
+(1+x)^k \ge 1 + kx.
+\]
+\textbf{Inductive step:} Given the I.H., we must show the statement holds for $n=k+1$:
+$$
+(1+x)^{k+1} \ge 1 + (k+1)x
+$$
+\textbf{Note:} $(1+x)^{k+1} = (1+x)^k(1+x)$. For $x\ge-1$ then $(1+x)\ge0  \ \ \forall x$. Hence, both sides can be multiplied by $(1+x)$ without affecting the sign of the inequality. Hence,
+\begin{equation}
+\begin{split}
+(1+x)^{k+1} & \ge (1+kx)(1+x) \\
+                        & = 1+x+kx+kx^2 \\
+                        & = 1+(k+1)x+kx^2 \\
+                        & \ge 1 + (k+1)x
+\end{split}
+\end{equation}
+So $n=k+1$ is true, hence is also true for all $x \ge -1$ and $n \in \mathbb{N}$.
+\end{proof}
+\end{tcolorbox}
+
+\newpage
+
+\vspace{10pt}
+\textbf{(c)}
+Let $x, y \ge 0$. Prove that,
+\[
+\sqrt{xy} \le \frac{x+y}{2}.
+\]
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 1c.]
+\begin{proof}
+Consider that since $x,y\ge0$, $\sqrt{x}$ and $\sqrt{y}$ are real numbers. If $x,y\ge0$, then $|x-y|\ge0$, and similarly:
+$$\left(\sqrt{x}-\sqrt{y}\right)^2\ge0$$
+
+Using the binomial identity $(a-b)^2 = a^2-2ab+b^2$, this implies
+$$(\sqrt{x})^2-2\sqrt{x}\sqrt{y}+(\sqrt{y})^2 \ge 0$$
+$$x-2\sqrt{xy}+y\ge 0$$
+$$x+y\ge2\sqrt{xy}$$
+Hence,
+$$\sqrt{xy}\le \frac{x+y}{2}$$
+\end{proof}
+\end{tcolorbox}
+
+\vspace{10pt}
+\textbf{(d)}
+In this case assume $x, y > 0$ (strictly positive). Define the \textbf{Harmonic Mean} (HM), \textbf{Geometric Mean} (GM), and \textbf{Arithmetic Mean} (AM) of $x$ and $y$ as:
+\[
+\text{HM} = \frac{2}{\frac{1}{x} + \frac{1}{y}}, \qquad \text{GM} = \sqrt{xy}, \qquad \text{AM} = \frac{x+y}{2}.
+\]
+Prove that $\text{HM} \le \text{GM} \le \text{AM}$.
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 1d.]
+\begin{proof}
+As shown previously from (c) it is observed that given $\text{GM} = \sqrt{xy}, \text{AM} = \frac{x+y}{2}$, then $\text{GM}\le \text{AM}$.
+
+We can use the result of $\text{GM}\le \text{AM}$ by applying to reciprocals of $\frac{1}{x}$ and $\frac{1}{y}$. Since given $x,y > 0$, the reciprocals are also positive. Given that, 
+
+$$\sqrt{xy}\le \frac{x+y}{2}$$
+
+This implies,
+
+$$\sqrt{\frac{1}{x}\cdot\frac{1}{y}}\le \frac{\frac{1}{x}+\frac{1}{y}}{2}$$
+$$\frac{1}{\sqrt{xy}}\le \frac{\frac{1}{x}+\frac{1}{y}}{2}$$
+
+Taking the reciprocal of both sides reverses the inequality sign:
+
+$$\therefore \frac{2}{\frac{1}{x}+\frac{1}{y}} \le \sqrt{xy}$$
+
+Hence, $\text{HM}\le\text{GM}\le\text{AM}$
+\end{proof}
+
+\end{tcolorbox}
+
+\vspace{10pt}
+%\textbf{(e) MATH7400 only:} Determine under which conditions the inequalities in (d) are equalities. Prove your result.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{10pt}
+\subsection*{Question 2 (convergence of sequences)}
+
+For each sequence, determine if it is convergent, and if so, find the limit and use the definition of the limit to prove the convergence. If the sequence is not convergent, then supply a proof that it is divergent.
+
+\begin{enumerate}
+\item[\textbf{(a)}] $\Big\{ \frac{n^2}{n^2+1} \Big\}_{n=1}^\infty$
+%
+\item[\textbf{(b)}] $\Big\{\frac{5n}{n^2+1} \Big\}_{n=1}^\infty$
+%
+\item[\textbf{(c)}] $\Big\{\frac{(-1)^n}{2n} \Big\}_{n=1}^\infty$
+%
+\item[\textbf{(d)}] $\Big\{ \frac{(-1)^n n}{n+1} \Big\}_{n=1}^\infty$
+%
+%\item[\textbf{(e)}] \textbf{MATH7400 only:} $\Big\{ \big(\frac{1}{n} -1\big)^{n} \Big\}_{n=1}^\infty$
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2a.]
+\textbf{(a)} For the sequence $\Big\{ \frac{n^2}{n^2+1} \Big\}_{n=1}^\infty$, we can determine the convergence by determining if a limit exists:
+
+$$\lim_{n\rightarrow\infty} \frac{n^2}{n^2+1}=\lim_{n\rightarrow\infty} \frac{1}{n^2}\frac{n^2}{n^2+1}=\lim_{n\rightarrow\infty} \frac{1}{1+\frac{1}{n^2}}$$
+
+As $n\rightarrow\infty$, $\frac{1}{n^2}\rightarrow0$, hence we think $\lim_{n\rightarrow\infty} a_n =1$, now we can prove this using a formal $\varepsilon-N$ proof.
+
+\textbf{Scratch pad:} $\forall\varepsilon>0$, $\exists N\in\mathbb{N}$ such that $\forall n\ge N$, $|a_n-L|<\varepsilon$.
+$$|a_n-1|=\left| \frac{n^2}{n^2+1} -1 \right| = \left| \frac{1}{n^2+1}\right| = \frac{1}{n^2+1}$$
+We need $\frac{1}{n^2+1}<\varepsilon$. Since $n^2+1>n^2$, $\frac{1}{n^2}<\varepsilon$. Set $$N=\left\lceil \frac{1}{\sqrt\varepsilon} \right\rceil$$
+
+\begin{proof}
+$\forall\varepsilon>0$, fix $N=\left\lceil \frac{1}{\sqrt\varepsilon} \right\rceil + 1$, then $\forall n\ge N,$
+
+$$\left| a_n-1 \right| = \left| \frac{1}{n^2+1}\right|=\frac{1}{n^2+1} \le \frac{1}{N^2} \le \varepsilon$$
+
+Since $\forall\varepsilon>0$, $\exists N$ such that $|a_n-1|<\varepsilon$, hence the sequence converges to 1. 
+\end{proof}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2b.]
+\textbf{(b)} For the sequence $\Big\{\frac{5n}{n^2+1} \Big\}_{n=1}^\infty$, we can determine the convergence by determining if a limit exists:
+
+$$\lim_{n\rightarrow\infty} \frac{5n}{n^2+1}=\lim_{n\rightarrow\infty} \frac{1}{n^2}\frac{5n}{n^2+1}=\lim_{n\rightarrow\infty} \frac{\frac{5}{n}
+}{1+\frac{1}{n^2}}$$
+
+As $n\rightarrow\infty$, $\frac{5}{n}\rightarrow0$, and $\frac{1}{n^2}\rightarrow0$ hence we think $\lim_{n\rightarrow\infty} a_n =0$, now we can prove this using a formal $\varepsilon-N$ proof.
+
+\textbf{Scratch pad:} $\forall\varepsilon>0$, $\exists N\in\mathbb{N}$ such that $\forall n\ge N$, $|a_n-L|<\varepsilon$.
+$$|a_n-0|=\left| \frac{5n}{n^2+1} \right| = \frac{5n}{n^2+1} < \varepsilon$$
+We need $\frac{5n}{n^2+1}<\varepsilon$. Since $n^2+1>n^2$, $\frac{5n}{n^2}<\varepsilon \implies \frac{5}{n}<\varepsilon$. Set $$N=\left\lceil \frac{5}{\varepsilon} \right\rceil$$
+
+\begin{proof}
+$\forall\varepsilon>0$, fix $N=\left\lceil \frac{5}{\varepsilon} \right\rceil$, then $\forall n\ge N,$
+
+$$|a_n-0| = \frac{5n}{n^2+1} < \frac{5n}{n^2} \le \frac{5}{N} < \varepsilon$$
+
+Since $\forall\varepsilon>0$, $\exists N$ such that $|a_n-0|<\varepsilon$, hence the sequence converges to 0. 
+\end{proof}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2c.]
+\textbf{(c)} For the sequence $\Big\{ \frac{(-1)^n}{2n} \Big\}_{n=1}^\infty$, we can determine the convergence by determining if a limit exists:
+
+$$\lim_{n\rightarrow\infty} \frac{(-1)^n}{2n} = \lim_{n\rightarrow\infty} \frac{1}{2n}$$
+
+As $n\rightarrow\infty$, $\frac{1}{2n}\rightarrow0$ hence we think $\lim_{n\rightarrow\infty} a_n =0$, now we can prove this using a formal $\varepsilon-N$ proof.
+
+\textbf{Scratch pad:} $\forall\varepsilon>0$, $\exists N\in\mathbb{N}$ such that $\forall n\ge N$, $|a_n-L|<\varepsilon$.
+
+$$|a_n-0|=\left| \frac{(-1)^n}{2n} \right| = \frac{1}{2n}$$
+
+We need $\frac{1}{2n}<\varepsilon$. Hence, set
+
+$$N=\left\lceil \frac{1}{2\varepsilon} \right\rceil$$
+
+\begin{proof}
+$\forall\varepsilon>0$, fix $N=\left\lceil \frac{1}{2\varepsilon} \right\rceil$, then $\forall n\ge N,$
+
+$$\left| a_n-0 \right| = \left| \frac{(-1)^n}{2n}\right|=\frac{1}{2n} \le \frac{1}{2N} \le \varepsilon$$
+
+Since $\forall\varepsilon>0$, $\exists N$ such that $|a_n-0|<\varepsilon$, hence the sequence converges to 0. 
+\end{proof}
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 2d.]
+\textbf{(d)} For the sequence $\Big\{ \frac{(-1)^n n}{n+1} \Big\}_{n=1}^\infty$, we can determine the convergence by determining if a limit exists:
+
+$$\lim_{n\rightarrow\infty} \frac{(-1)^nn}{n+1} = \lim_{n\rightarrow\infty} (-1)^n\frac{n}{n+1}$$
+
+While as $n\rightarrow\infty$, $\frac{n}{n+1}$ approaches 1, as $n\rightarrow\infty$, $(-1)^n$ oscillates between -1 and 1, hence the series diverges.
+
+
+\textbf{Scratch pad:} A series is convergent if $\forall\varepsilon>0$, $\exists N\in\mathbb{N}$ such that $\forall n\ge N$, $|a_n-L|<\varepsilon$. Let us assume by contradiction that a limit $L$ exists and find an $\varepsilon$ that dissatisfies the condition. Consider:
+
+$$|a_n-a_{n+1}|=|a_n-L+L-a_{n+1}|$$
+$$|a_n-a_{n+1}|\le |a_n-L|+|L-a_{n+1}|$$
+
+If the series converges towards $L$, then both $|a_n-L|<\varepsilon, \ \ |a_{n+1}-L|<\varepsilon$.
+
+Now consider,
+
+$$|a_n-a_{n+1}|= \left| \frac{n(-1)^n}{n+1} -\frac{(n+1)(-1)^{n+1}}{n+2}\right| = \frac{n}{n+1}+\frac{n+1}{n+2}$$
+
+As $n\rightarrow\infty$, both approach 1, and so $|a_n-a_{n+1}|>1$.
+
+\textbf{Contradiction:} If $a_n$ converged to $L$, then $\exists N\in \mathbb N \ \mathrm{s.t.} \ \forall n\ge N$,
+
+$$|a_n-a_{n+1}|<2\varepsilon = 1$$
+
+However, we have shown that $\forall n, |a_n-a_{n+1}|>1$, a limit does not exist, and hence, the sequence is divergent.
+
+\end{tcolorbox}
+
+
+
+
+\vspace{10pt}
+
+\newpage
+\subsection*{Question 3 (supremum and infimum)}
+
+Recall the definitions: Let $S \subseteq \mathbb{R}$ be a non-empty set.
+\begin{itemize}
+\item A number $M$ is an \textbf{upper bound} of $S$ if $x \le M$ for all $x \in S$. The \textbf{supremum} $\sup S$ is the least upper bound.
+\item A number $m$ is a \textbf{lower bound} of $S$ if $x \ge m$ for all $x \in S$. The \textbf{infimum} $\inf S$ is the greatest lower bound.
+\end{itemize}
+
+\begin{enumerate}
+\item[\textbf{(a)}] Let $S \subseteq \mathbb{R}$ be non-empty and bounded above, and let $s = \sup S$. Prove that for every $\varepsilon > 0$, there exists $x \in S$ such that $x > s - \varepsilon$.
+
+State and prove the analogous result for the infimum.
+
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 3a.]
+\textbf{(a)} By definition, $s = \sup S$ is the least upper bound of $S$, meaning that both for every $x\in S, x\le s$, and if $u$ is any upper bound of $S$, then $s\le M$.
+
+\begin{proof}
+We can prove the statement by showing if no such $x$ existed, $s$ would not be the least upper bound. 
+
+Suppose $\exists\varepsilon>0$ such that $\forall x\in S, x\le s - \varepsilon$. If $\forall x\in S, x\le s-\varepsilon$, then $s-\varepsilon$ is an upper bound. 
+
+Since $s$ is the least upper bound, it must be less than any upper bound, hence $s\le s-\varepsilon$ which implies $\varepsilon\le0$. 
+
+This contradicts the initial premise that $\varepsilon>0$, therefore the initial assumption is false, hence there must exist at least one $x\in S$ such that $x>s-\epsilon$.   
+\end{proof}
+\end{tcolorbox}
+
+
+\vspace{10pt}
+For each of the following sets, determine (with justification) the supremum and infimum, or explain why they do not exist. Use the result of (a) to verify your answers.
+
+\begin{enumerate}
+\item[\textbf{(b)}] $S = \Big\{\frac{1}{n} ~:~ n \in \mathbb{N}\Big\}$
+\item[\textbf{(c)}] $S = \Big\{1 - \frac{1}{n} ~:~ n \in \mathbb{N}\Big\}$
+\item[\textbf{(d)}] $S = \{n ~:~ n \in \mathbb{N}\}$
+\item[\textbf{(e)}] $S = \{-n ~:~ n \in \mathbb{N}\}$
+%\item[\textbf{(f)}] \textbf{MATH7400 only:} Let $A, B \subseteq \mathbb{R}$ be non-empty and bounded above. Define $A + B = \{a + b ~:~ a \in A,~ b \in B\}$. Prove that $\sup(A+B) = \sup A + \sup B$.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 3b-e.]
+\textbf{(b)} $S = \Big\{\frac{1}{n} ~:~ n \in \mathbb{N}\Big\}$
+
+\textbf{Supremum:} $\sup S = 1$. The largest value occurs when $n=1$.
+
+\textbf{Infimum:} $\inf S=0$. As $n\rightarrow\infty$, $\frac{1}{n}$ approaches 0 but never reaches it.
+
+\textbf{(c)} $S = \Big\{1 - \frac{1}{n} ~:~ n \in \mathbb{N}\Big\}$
+
+\textbf{Supremum:} $\sup S = 1$. As $n\rightarrow\infty$, $\frac{1}{n}$ approaches 0 leaving just 1.
+
+\textbf{Infimum:} $\inf S=0$. Occurs at $n=1$
+
+\textbf{(d)} $S = \{n ~:~ n \in \mathbb{N}\}$
+
+\textbf{Supremum:} Does not exist, the set is not bounded above.
+
+\textbf{Infimum:} $\inf S=1$. Smallest element in the set.
+
+\textbf{(e)} $S = \{-n ~:~ n \in \mathbb{N}\}$
+
+\textbf{Supremum:} $\sup S = -1$. $-1$ is the least upper bound.
+
+\textbf{Infimum:} Does not exist, the set is not bounded below, as it decreases towards negative infinity. 
+
+\end{tcolorbox}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{10pt}
+\subsection*{Question 4 (more on sequences)}
+
+\textbf{(a)} Let $\{a_n\}_{n=1}^\infty$ be defined by the recursion, $a_1 = \sqrt{2}$, $a_{n+1} = \sqrt{2 + a_n}$. Prove that this sequence converges and present its limit.
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4a.]
+\begin{proof}
+To prove $\{a_n\}$ is convergent, we can use the Monotone Convergence Theorem (MCT) - if a sequence is both monotonic and bounded, the sequence converges.
+
+\vspace{5pt}
+
+\textbf{Boundedness:} We can show by induction that $a_n<2 \ \ \forall n\ge 1$. 
+
+\textbf{Base case:} For $n=1, a_1=\sqrt{2}\approx 1.414 <2$.
+
+\textbf{Inductive hypothesis:} Assume $a_k < 2,k\in\mathbb{N}$, we need to show $a_{k+1}<2$. By recursion:
+
+$$a_{k+1} = \sqrt{2+a_k}$$
+
+Since $a_k<2$, then $2+a_k<4$. Hence $\sqrt{2+a_k}<\sqrt{4} \implies a_{k+1}>2$. It is clear that $0<a_n<2$ for all $n$, thus the sequence is bounded above.
+
+\vspace{10pt}
+
+\textbf{Monotonicity:} It can be shown that $a_{n+1}>a_n \ \ \forall n \ge 1$. Consider $a^2_{n+1} - a_n^2$:
+
+$$a^2_{n+1} - a^2_n = (2+a_n)-a_n^2$$
+$$=-(a_n^2-a_n-2)$$
+$$=-(a_n-2)(a_n+1)$$
+
+Since $0<a_n<2$, $(a_n-2)$ is negative, $(a_n+1)$ is positive. Hence, $-(a_n-2)(a_n+1)$ is positive. 
+Since $a_{n+1}^2 - a_n^2 >0$ and all terms are positive, for all $n, \ \ a_{n+1}>a_n$, hence monotone increasing.
+
+\vspace{10pt}
+
+\textbf{Convergence:} By MCT, since $a_n$ is increasing and bounded above, it must converge to some limit $L$. The limit of the sequence is:
+
+$$\lim_{n\rightarrow\infty} a_{n+1} = \lim_{n\rightarrow\infty} \sqrt{2+a_n}$$
+$$L=\sqrt{2+L}$$
+$$(L-2)(L+1)=0$$
+
+Hence $L=-1$ or $L=2$. Since all terms are positive, the limit must be positive, hence the sequence converges and the limit is 2.
+\end{proof}
+\end{tcolorbox}
+
+\vspace{10pt}
+\newpage
+\textbf{(b)} Let $\{a_n\}_{n=1}^\infty$ be defined by the recursion, $a_1 = 2$, $a_{n+1} = \frac{1}{2}(a_n + \frac{3}{a_n})$. Prove that this sequence converges and present its limit.
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4b.]
+\begin{proof}
+To prove $\{a_n\}$ is convergent, we can use the Monotone Convergence Theorem (MCT) - if a sequence is both monotonic and bounded, the sequence converges.
+
+\vspace{5pt}
+
+\textbf{Boundedness:} Using the Arithmetic Mean-Geometric Mean (AM-GM) inequality, we can show that $a_n>\sqrt3 \ \ \forall n\ge 2$. 
+From part (1c) it is seen that $$\sqrt{xy} \le \frac{x+y}{2}$$
+Similarly, for $a_{n+1} = \frac{1}{2}\left( a_n + \frac{3}{a_n} \right)$:
+$$a_{n+1} \ge \sqrt{a_n \cdot \frac{3}{a_n}} = \sqrt3$$
+
+Thus, $a_n\ge\sqrt3 \ \ \forall n\ge 2$. Since $a_1=2$, the sequence is bounded below.
+
+\vspace{10pt}
+
+\textbf{Monotonicity:} For the difference $a_{n+1} -a_1$:
+$$a_{n+1}-a_n = \frac{1}{2}\left(a_n + \frac{3}{a_n} \right) - a_n$$
+$$=\frac{3-a_n^2}{2a_n}$$
+
+From the first step, we know since $a_n\ge\sqrt3$, then $a_n^2 \ge 3 \ \ \forall n \ge2$. Therefore, $a_{n+1} - a_n \le 0$, hence monotone decreasing.
+
+\vspace{10pt}
+
+\textbf{Convergence:} By MCT, since $a_n$ is decreasing and bounded below, it must converge to some limit $L$. The limit of the sequence is:
+
+$$\lim_{n\rightarrow\infty} a_{n+1} = \lim_{n\rightarrow\infty} \frac{1}{2}\left( a_n + \frac{3}{a_n} \right)$$
+$$L=\frac{1}{2}\left( L + \frac{3}{L} \right)$$
+$$\therefore L = \pm \sqrt{3}$$
+
+Hence $L=-\sqrt3$ or $L=\sqrt3$. Since all terms are positive, the limit must be positive, hence the sequence converges and the limit is $\sqrt3$.
+\end{proof}
+\end{tcolorbox}
+
+\vspace{10pt}
+\newpage
+\textbf{(c)} Let $\{a_n \}_{n=1}^\infty$ and $\{b_n \}_{n=1}^\infty$ be two convergent sequences with limits $L_a$ and $L_b$ respectively. Prove that $\lim_{n \to \infty} a_n b_n = L_a L_b$. You may consult the literature for hints.
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 4c.]
+\begin{proof}
+Suppose that $\{a_n\}_{n=1}^\infty$ and $\{b_n\}_{n=1}^\infty$ are two convergent sequences with limits $L_a$ and $L_b$ respectively. Suppose there exists a sequence $\{c_n\}_{n=1}^\infty = a_n\cdot b_n$ Let $L_c=\lim_{n\rightarrow\infty} a_nb_n$, we must show it converges to $L_aL_b$. 
+
+Let $\varepsilon>0$ be given. Set $K=\max\{|L_a|,|L_b|, \frac{\varepsilon}{3}, 1\}$. 
+
+$\exists M_1$ such that $\forall n\ge M_1$, $|a_n-L_a| < \frac{\varepsilon}{3K}$. 
+
+$\exists M_2$ such that $\forall n\ge M_2$, $|b_n-L_b|\le \frac{\varepsilon}{3K}$. 
+
+Take $M=\max\{M_1, M_2\}$. For all $n\ge M$, we have:
+\begin{equation}
+\begin{split}
+|c_n-L_c|   & = |(a_nb_n)-(L_aL_b)| \\
+            & = |(a_n - L_a+L_a)(b_n-L_b+L_b) - L_aL_b| \\
+            & = |(a_n-L_a)L_b + L_a(b_n-L_b)+(a_n-L_a)(b_n-L_b)| \\
+            & \le |(a_n-L_a)L_b| + |L_a(b_n-L_b)| + |(a_n-L_a)(b_n-L_b)| \\
+            & = |a_n-L_a||L_b|+|L_a||b_n-L_b|+|a_n-L_a||b_n-L_b| \\
+            & < \frac{\varepsilon}{3K}K + K \frac{\varepsilon}{3K} + \frac{\varepsilon}{3K}\frac{\varepsilon}{3K}  \ \ (\text{notice} \ \frac{\varepsilon}{3K} \le1, K\ge 1) \\
+            & \le \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} \\
+            & < \varepsilon
+\end{split}
+\end{equation}
+Therefore, $\lim_{n \to \infty} a_n b_n = L_a L_b$.
+\end{proof}
+\end{tcolorbox}
+
+
+\vspace{10pt}
+
+%\textbf{(d)} \textbf{ MATH7400 only}: Let $\{a_n \}_{n=1}^\infty$ and $\{b_n \}_{n=1}^\infty$ be two convergent sequences with limits $L_a$ and $L_b$ respectively, with $b_n \neq 0$ for all $n$ and $L_b \neq 0$. Prove that $\lim_{n \to \infty} \frac{a_n}{b_n} = \frac{L_a}{L_b}$. You may consult the literature for hints.
+
+\newpage
+\subsection*{Question 5 (subsequences)}
+
+Find the upper and lower limits of each of these sequences:
+
+\begin{enumerate}
+\item[\textbf{(a)}]
+$
+\big\{5 + (-1)^n + \frac{1}{n}\big\}_{n=1}^\infty
+$
+%
+\item[\textbf{(b)}]
+$
+\big\{
+\frac{3 n \sin \frac{n \pi}{2}}{n+1}
+\big\}_{n=1}^\infty
+$
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 5a.]
+To find the upper and lower limits ($\limsup$ and $\liminf$) of the sequence, we can analyse the behaviour of the subsequences.
+
+Let $$x_n = 5+ (-1)^n + \frac{1}{n}$$
+
+A notable term is $(-1)^n$ which oscillates between -1 (odd $n$) and 1 (even $n$). These conditions can split the sequence into two subsequences.
+
+\vspace{10pt }
+
+\textbf{For even $n$:} Let $n=2k$
+$$x_{2k}=5+(-1)^{2k} + \frac{1}{2k}$$
+$$=5+1+\frac{1}{2k}$$
+$$=6+\frac{1}{2k}$$
+
+As $k\rightarrow\infty$, $\frac{1}{2k}\rightarrow0$, therefore:
+
+$$\lim_{k\rightarrow\infty} x_{2k}=6$$
+
+\textbf{For odd $n$:} Let $n=2k+1$
+$$x_{2k+1}=5+(-1)^{2k+1} + \frac{1}{2k+1}$$
+$$=5-1+\frac{1}{2k+1}$$
+$$=4+\frac{1}{2k+1}$$
+
+As $k\rightarrow\infty$, $\frac{1}{2k+1}\rightarrow0$, therefore:
+
+$$\lim_{k\rightarrow\infty} x_{2k+1}=4$$
+
+The upper and lower limits ($\limsup$ and $\liminf$) can be defined as the largest limit and smallest limit points respectively.
+
+$$\limsup_{n\rightarrow\infty}x_n = \max(6,4)=6$$
+
+$$\liminf_{n\rightarrow\infty}x_n = \min(6,4)=4$$
+
+Therefore the upper and lower limits are 6 and 4.
+
+\end{tcolorbox}
+
+
+\begin{tcolorbox}[colback=blue!5, colframe=blue!75!black, title=Solution 5b.]
+To find the upper and lower limits ($\limsup$ and $\liminf$) of the sequence, we can analyse the behaviour of the subsequences.
+
+Let $$x_n = \frac{3n \sin \left(\frac{n\pi}{2}\right)}{n+1}$$
+
+A notable term is $\sin \left(\frac{n\pi}{2}\right)$, which cycles between 0, 1, 0, and $-1$ depending on $n$. Let $k\in\mathbb{Z}$:
+
+\vspace{10pt}
+
+If $n$ is even $(n=2k)$, $\sin \left(\frac{2k\pi}{2}\right) = \sin(k\pi)=0$.
+
+If $n=4k+1$ (e.g., 1,5,9,...), $\sin \left(\frac{(4k+1)\pi}{2}\right) = \sin\left(2k\pi + \frac{\pi}{2}\right) = 1$
+
+If $n=4k+3$ (e.g., 3,7,11,...), $\sin \left(\frac{(4k+3)\pi}{2}\right) = \sin\left(2k\pi + \frac{3\pi}{2}\right) = -1$
+
+\vspace{10pt}
+
+\textbf{For even $n$:} Let $n=2k$
+$$x_{2k} = \frac{3(2k) \sin \left(\frac{2k\pi}{2}\right)}{2k+1}$$
+$$=\frac{6k (0)}{2k+1}$$
+$$\therefore \lim_{n\rightarrow\infty}x_{2k}=0$$
+
+\vspace{10pt}
+
+\textbf{For $n=4k+1$:}
+$$x_{4k+1} = \frac{3(4k+1) \sin \left(\frac{(4k+1)\pi}{2}\right)}{(4k+1)+1}$$
+$$=\frac{12k+3}{4k+2}$$
+$$\therefore \lim_{n\rightarrow\infty}x_{4k+1}=3$$
+
+\vspace{10pt}
+
+\textbf{For $n=4k+3$:}
+$$x_{4k+3} = \frac{3(4k+3) \sin \left(\frac{(4k+3)\pi}{2}\right)}{(4k+3)+1}$$
+$$=-\frac{12k+9}{4k+4}$$
+$$\therefore \lim_{n\rightarrow\infty}x_{4k+3}=-3$$
+
+Hence the set of limit points of the sequence is $\{-3,0,3\}$. Hence the upper and lower limits are: 
+
+$$\limsup_{n\rightarrow\infty}x_n = \max(-3,0,3)=3$$
+
+$$\liminf_{n\rightarrow\infty}x_n = \min(-3,0,3)=-3$$
+
+Therefore the upper and lower limits are 3 and -3 respectively.
+
+\end{tcolorbox}
+
+
+
+
+
+
+%Let \( \{x_n\}_{n=1}^{\infty} \) and \( \{y_n\}_{n=1}^{\infty} \) be bounded sequences.
+
+%\begin{enumerate}
+%\item[\textbf{(c)}] \textbf{MATH7400 only}: Show that \( \{x_n + y_n\}_{n=1}^{\infty} \) is bounded.
+%\end{enumerate}
+
+\end{document}

@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{amsbook}
+
+\usepackage{xcolor}
+\setcounter{MaxMatrixCols}{20} 
+
+%-------------------------------------------------------------------
+
+\newcommand{\Soln}[1]{\noindent \color{blue} \textbf{Solution:} #1 \vspace{0.4cm}\par \color{black} }
+
+%\newcommand{\Soln}[1]{}
+
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+
+%--------------------------------------------------------------------
+\setlength{\oddsidemargin}{0.2cm}\setlength{\evensidemargin}{0cm} 
+\setlength{\textwidth}{16cm} 
+\setlength{\voffset}{-2.8cm}\setlength{\textheight}{26.1cm}
+\renewcommand{\baselinestretch}{1.3}
+\setlength{\parindent}{0cm} % No indents
+\setlength{\parskip}{0.2cm} \raggedbottom
+%--------------------------------------------------------------------
+\newcounter{quest} \addtocounter{quest}{1} % First question is #1
+
+\newcommand{\QQ}{\textbf{Question \thequest.}%
+  \addtocounter{quest}{1}
+}
+%-------------------------------------------------------------------
+% Change enumerate to letters
+\renewcommand{\theenumi}{\alph{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+\renewcommand{\theenumii}{\roman{enumii}}
+\renewcommand{\labelenumii}{(\theenumii)}
+%-------------------------------------------------------------------
+\usepackage{fancyhdr}
+\setlength{\headsep}{0.5cm}\setlength{\headheight}{30pt}
+\pagestyle{fancy} \thispagestyle{fancy}%
+%
+\lhead{\Large{\textsf{MATH2400 Assignment 3. Due 4pm Friday, 8 May,  2026}}} %
+\rhead{\large{\textsf{}}}%
+\cfoot{}\rfoot{}
+%--------------------------------------------------------------------
+\usepackage{amssymb, amsthm, latexsym}
+\usepackage[mathscr]{eucal}
+%\usepackage{calrsfs}
+
+% Use \mathcal{A} to get copperplate calligraphic letters and
+% \mathscr{A} to get Euler calligraphic font A.
+
+%---------------------------------------------------
+%--------------------------------------------------------------------
+% Numbers & Vectors
+
+
+
+\newcommand{\red}[1]{{\color{red}  #1}}
+\newcommand{\blue}[1]{{\color{blue}  #1}}
+
+
+
+
+\newcommand{\Abs}[1]{\big\vert#1\big\vert}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\chara}{char}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Cl}{Cl}
+
+
+
+
+\newcommand{\abs}[1]{\vert#1\vert}
+
+\renewcommand{\leq}{\leqslant}
+\renewcommand{\geq}{\geqslant}
+
+
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\vect}[1]
+{\left(\begin{array}{r} #1 \end{array}\right)}
+
+\newcommand{\wt}[1]{\|#1\|}
+\newcommand{\Prob}[2]{\mathbb{P}_p(#1,#2)}
+
+
+\begin{document}
+
+\begin{center}
+{\bf Assignment 3}
+
+{\bf Maxwell Hanks - 50365342}
+\end{center}
+
+{\bf Marking:} Assignment 3 has 4 questions, each worth 10 marks, for a total of 40 marks. Question 4 differs between MATH2400 and MATH7400, so please attempt the version for your course.
+
+{\bf Submission:} Please submit online via Blackboard.
+
+{\bf Help:}  You are encouraged to discuss assignments in groups, but your solutions must be written in your own words. You are also encouraged to complete  assignments {\bf without the use of AI}.
+
+
+\vskip 0.2cm
+
+
+
+\QQ
+Let \(f:\mathbb{R}\to\mathbb{R}\) be defined by
+\[
+f(x)=\int_1^x \cos(\cos t)\,dt.
+\]
+Determine \((f^{-1})'(0)\), where \(f^{-1}\) denotes the inverse function of \(f\). 
+
+\Soln{
+
+By Fundamental Theorem of Calculus, the derivative $f'(x)$ is as follows:
+$$f'(x) = \frac{d}{dx}\int_1^x \cos(\cos t)dt = \cos (\cos x)$$
+
+Next, find $x$ such that $f(x) = 0$, i.e.,
+$$f(x)=\int_1^x \cos(\cos t) dt=0$$
+Since $\cos(\cos t)$ is always positive, for the integral to be evaluated to 0, the limits must be equal. Hence, $x=1$. Thus, $f^{-1}(0)=1$.
+
+The inverse function theorem is as follows:
+$$(f^{-1})'(a) = \frac{1}{f'(f^{-1}(a))}$$
+Substituting values:
+$$(f^{-1})'(0)=\frac{1}{f'(1)}$$
+$$f'(1)=\cos(\cos1)$$
+$$\therefore (f^{-1})'(0)= \boxed {\sec(\cos 1)}$$
+
+\vspace*{5mm}
+
+}
+
+\newpage
+
+\QQ Let $f: [0, 5] \rightarrow \mathbb{R}$ be defined by 
+$$f(x) = \begin{cases}
+4 &\text{ if } 0 \leq x < 3, \\
+0 &\text{ if } x = 3, \\
+1 &\text{ if } 3 < x \leq 5. \end{cases}
+$$
+Consider the partition $P_n = \{0, 3-1/n, 3 + 1/n, 5\}$. 
+\begin{enumerate}
+\item Compute the lower sum $L(f, P_n)$ and the upper sum $U(f, P_n)$. 
+\item Show that for every $\varepsilon > 0$, there exists $n \in \mathbb{N}$ such that $U(f, P_n) - L(f, P_n) < \varepsilon$ and hence, $f$ is integrable on $[0, 5]$. 
+\item Compute 
+$$\int^5_0 f(x) dx.$$
+\end{enumerate}
+
+
+\Soln{
+
+Q2a.) Given the partition $P_n$, let:
+
+$m_i=\inf \{f(x): x_{i-1} \le x \le x_i \}$,
+
+$M_i=\sup \{f(x): x_{i-1} \le x \le x_i \}$
+
+The lower and upper Darboux sums are then defined as:
+$$L(f, P_n)=\sum_{i=1}^n m_i \Delta x_i,  \  \ \ U(f,P_n)=\sum_{i=1}^n M_i \Delta x_i$$
+
+Given $f(x)$, then the lower sum:
+$$L(f,P_n)=m_1\Delta x_1 + m_2\Delta x_2 + m_3\Delta x_3$$
+$$=4\left(3-\frac{1}{n}\right) + 0\left(\frac{2}{n}\right) + 1\left(2-\frac{1}{n}\right)$$
+$$\therefore L(f,P_n)= \boxed{14-\frac{5}{n}}$$
+
+Upper sum:
+$$L(f,P_n)=M_1\Delta x_1 + M_2\Delta x_2 + M_3\Delta x_3$$
+$$=4\left(3-\frac{1}{n}\right) + 4\left(\frac{2}{n}\right) + 1\left(2-\frac{1}{n}\right)$$
+$$\therefore U(f,P_n)=\boxed{14+\frac{3}{n}}$$
+
+Q2b.) 
+\begin{proof}
+Let $U(f,P_n)-L(f,P_n) = \left(14+\frac{3}{n}\right)- \left(14-\frac{5}{n}\right) = \frac{8}{n}$
+
+For every $\varepsilon>0$, $\exists n\in \mathbb N$ s.t., $U(f,P_n)-L(f,P_n)= \frac{8}{n}<\varepsilon$, hence integrable on $[0,5]$. 
+
+Choose $n=\lfloor \frac{8}{\varepsilon} \rfloor + 1$, hence 
+$$U(f,P_n)-L(f,P_n)= \frac{8}{n} < \frac{8}{\lfloor \frac{8}{\varepsilon} \rfloor + 1}<\varepsilon$$
+\end{proof}
+Q2c.) Since $f$ is integrable, the integral is equal to the limit of upper and lower sums as $n\to\infty$:
+$$\int_0^5 f(x)dx = \lim_{n\to\infty} L(f,P_n)=\lim_{n\to\infty}\left(14-\frac{5}{n}\right) = 14$$
+Similarly, 
+$$\int_0^5 f(x)dx = \lim_{n\to\infty} U(f,P_n)=\lim_{n\to\infty}\left(14+\frac{3}{n}\right) = 14$$
+
+Hence,
+
+\begin{center}
+\fbox{$\displaystyle{\int_0^5 f(x)dx = 14}$}    
+\end{center}
+
+}
+
+
+\vspace*{5mm}
+
+\newpage
+
+\QQ 
+For each \(n\in\mathbb N\), define \(f_n:[0,1]\to\mathbb R\) by
+\[
+f_n(x)=\frac{nx}{1+n^2x^2}.
+\]
+\begin{enumerate}
+\item Use the $\epsilon-N$ defnition to prove that the sequence \(\{f_n\}_{n=1}^{\infty}\) converges pointwise on \([0,1]\), and determine its pointwise limit.
+\item Determine whether \(\{f_n\}_{n=1}^{\infty}\) converges uniformly on \([0,1]\). Justify your answer.
+\end{enumerate}
+
+\medskip
+
+\Soln{
+
+Q3a.)
+\begin{proof}
+
+The sequence $\{f_n\}$ converges pointwise if for every fixed $x\in\Omega$ and $\forall \varepsilon>0, \exists n \in \mathbb N$ such that $n\ge N$, then $|f_n(x)-f(x)|<\varepsilon$. I.e., $\lim_{n\to\infty} f_n(x) = f(x)$.
+
+
+Let $\Omega = [0,1]$ and consider $x=0$ and $x \in (0,1]$.
+
+\textbf{Case 1}: $x=0$:
+$$\lim_{n\to\infty} f_n(0) = \lim_{n\to\infty}\frac{n(0)}{1+n^2(0)^2}=0$$
+
+Hence $f_n(0) \to 0$.
+
+\textbf{Case 2}: $x \in (0,1]$
+
+Fix $x\in (0,1]$, and let $\varepsilon>0$ we wish to show $|f_n(x)-0|<\varepsilon$ for large enough $n$. Since $n^2x^2 < 1 + n^2x^2$:
+$$|f_n(x)| = \frac{nx}{1+n^2x^2} < \frac{nx}{n^2x^2} = \frac{1}{nx}$$
+
+Choose $N$ such that $N>\frac{1}{x\varepsilon}$, then $\forall n>N$:
+$$|f_n(x)-0|<\frac{1}{nx} < \frac{1}{Nx}<\varepsilon$$
+
+Hence, $f_n(x)\to 0$ for $x\in(0,1]$, hence $\{f_n\}$ converges pointwise to 0.
+\end{proof}
+
+Q3b.)
+
+Claim: $\{f_n\}$ does not converge uniformly on $[0,1]$.
+
+To disprove uniform convergence, we can show:
+$$\sup_{x\in[0,1]} |f_n(x)|\not\to 0$$
+
+Evaluate $f_n$ at $x=\frac{1}{n}\in[0,1]$:
+$$f_n\left(\frac{1}{n}\right) = \frac{n\left(\frac{1}{n}\right)}{1+n^2\left(\frac{1}{n}\right)^2} = \frac{1}{1+1} = \frac{1}{2}$$
+
+Hence, 
+$$\sup_{x\in[0,1]} |f_n(x)| \ge f_n\left(\frac{1}{n}\right) = \frac{1}{2} \ \forall n\in\mathbb N$$ 
+Since the supremum is bounded below by $\frac{1}{2}$ for all $n$, it cannot converge to 0, hence $\{f_n\}$ does not uniformly converge on $[0,1]$.
+
+}
+
+\vspace*{5mm}
+
+\newpage
+
+\QQ {\bf (MATH2400 only)} 
+Determine whether the improper integral 
+\[
+\int_0^1 \frac{\ln x}{\sqrt{x}}\,dx.
+\] 
+converges or diverges. If it converges, compute its value.
+
+
+
+
+\Soln{
+
+The integrand is undefined at $x=0$, hence, we can replace $x=0$ for some arbitrary $\varepsilon$, and consider the limit:
+$$\int_0^1 \frac{\ln x}{\sqrt{x}}\,dx = \lim_{\varepsilon\to0^+} \int_\varepsilon^1 \frac{\ln x}{\sqrt x}\, dx$$
+
+Let $f(x) = \frac{\ln x}{\sqrt x} = x^{-1/2} \ln x$, this can be solved by integration by parts:
+
+Let $u=\ln x$, $dv = x^{-1/2}\, dx$, hence, $du=\frac{1}{x}dx$, and $v=2\sqrt x$.
+
+Then,
+$$\int \frac{\ln x}{\sqrt x} dx = 2\sqrt x \ln x - \int 2\frac{\sqrt x}{x}dx$$
+$$=2\sqrt x \ln x - 4 \sqrt x + C = 2\sqrt x (\ln x -2) +C$$
+
+Hence,
+$$\int_\varepsilon^1 \frac{\ln x}{\sqrt x}\, dx = \left[ 2\sqrt x (\ln x -2) +C \right]_\varepsilon^1$$
+
+For $x=1$, $2\sqrt 1 (\ln 1 - 2) = 2(-2) = -4$
+For $x=\varepsilon$, $2\sqrt\varepsilon (\ln \varepsilon - 2)$, as $\varepsilon\to 0^+$, $2\sqrt \varepsilon \to 0$, but $\ln \varepsilon \to -\infty$ which is indeterminate. Let:
+$$\sqrt \varepsilon \ln \varepsilon = \frac{\ln \varepsilon}{\varepsilon^{-1/2}}$$
+Applying L'Hôpital's rule:
+$$\lim_{\varepsilon\to 0^+} \frac{\ln \varepsilon}{\varepsilon^{-1/2}} = \lim_{\varepsilon\to 0^+} \frac{\frac{1}{\varepsilon}}{-\frac{1}{2} \varepsilon^{-3/2}} = \lim_{\varepsilon\to 0^+} (-2\varepsilon^{1/2}) = 0$$
+
+Hence, $\lim_{\varepsilon\to 0^+}2\sqrt \varepsilon (\ln \varepsilon - 2)= 0$
+
+Hence, the integral converges, and:
+$$\int_0^1 \frac{\ln x}{\sqrt x}\, dx = -4-0 = \boxed{-4}$$
+
+}
+
+\vspace*{5mm}
+
+
+\end{document}
+
