@@ -1,0 +1,1109 @@
+\documentclass{article}
+
+% --- Core Packages for Standard Compilation (pdfLaTeX) ---
+\usepackage[utf8]{inputenc} % Standard input encoding
+\usepackage[T1]{fontenc}    % Standard font encoding
+\usepackage{amsmath}        % For advanced math environments (e.g., cases)
+\usepackage{amssymb}        % For math symbols (e.g., setminus)
+\usepackage{amsthm}         % For theorem and proof environments
+\usepackage{geometry}       % Use this instead of inputting external template
+\geometry{a4paper, margin=1in} % Set page size and margins
+\usepackage{fancyhdr}       % For custom headers and footers
+\pagestyle{fancy}           % Apply fancy style to pages
+
+% --- Additional Packages & Macros ---
+\usepackage{float}          % For the [H] placement specifier on figures
+\usepackage{tikz}           % For drawing diagrams
+\usetikzlibrary{automata, positioning, arrows.meta} % TikZ libraries
+
+% Define environments like theorem, definition, note
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{note}[theorem]{Note}
+\DeclareMathOperator{\blank}{\text{\textvisiblespace}}
+
+% Removed \setmathfont to avoid XeLaTeX/LuaLaTeX requirement
+% The \setminus symbol is provided by \usepackage{amssymb}
+
+\tikzset{
+    node distance=2.0cm, % Minimum distance between two nodes. Change if necessary.
+    every state/.style={ % Sets the properties for each state
+        semithick,
+        fill=gray!10
+    },
+    initial text={}, % No label on start arrow
+    double distance=2pt, % Adjust appearance of accept states
+    every edge/.style={ % Sets the properties for each transition
+        draw,
+        ->,
+        >=stealth, % Use a standard arrow head type that works with pdflatex
+        auto,
+        semithick
+    }
+}
+
+% --- Header and footer setup ---
+% ! Unit name
+\newcommand{\unitName}{Mathematical Analysis I}
+% ! Unit code
+\newcommand{\unitCode}{MATH2400}
+% ! Unit semester 
+\newcommand{\unitTime}{Semester 1, 2026}
+% ! Unit coordinator name
+\newcommand{\unitCoordinator}{Consolidated Lecture Notes}
+% ! Document authors
+\newcommand{\documentAuthors}{Maxwell Hanks}
+
+\fancyhead[L]{\unitName}
+\fancyhead[R]{\leftmark}
+\fancyfoot[C]{\thepage}
+\fancyfoot[L,R]{} % Clear L and R fancyfoot sections
+
+\usepackage[hidelinks]{hyperref}
+% --- Copyright ---
+\usepackage[
+    type={CC},
+    modifier={by-nc-sa},
+    version={4.0},
+    imagewidth={5em},
+    hyphenation={raggedright}
+]{doclicense}
+
+\usepackage{mathtools}
+\usepackage{tocloft}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{0pt}
+\setlength{\headheight}{15pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\ #1}{}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\source}[1]{\par\noindent\textit{Lecture coverage: #1.}\par\smallskip}
+\newcommand{\supp}[1]{\par\noindent\textit{Supplement / clarification (#1).}\par}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+    \vspace*{\fill}
+    \begin{center}
+        \Large{\unitCode} \\[0.05in]
+        \LARGE{\textbf{\unitName}} \\[0.1in]
+        \normalsize{\unitTime} \\[0.2in]
+        \normalsize\textit{\unitCoordinator} \\[0.2in]
+        \documentAuthors
+    \end{center}
+    \vspace*{\fill}
+    \doclicenseThis\par\smallskip\footnotesize License applies to the original notes and editorial material only; external sources retain their respective rights.
+    \thispagestyle{empty}
+\end{titlepage}
+\newpage
+
+\begingroup\small\tableofcontents\endgroup
+\newpage
+
+\section*{About these notes}
+\addcontentsline{toc}{section}{About these notes}
+These notes consolidate the handwritten MATH2400 lectures (36 lectures, 91 pages) into a single typeset document. The lecture order, notation, proof strategies and principal worked examples are the basis of the exposition. Supplementary explanations are indicated where appropriate. The proofs are reconstructed rather than a verbatim transcription; obvious slips in signs, inequalities and hypotheses have been corrected. Original source page ranges are recorded at the beginning of each section. In these notes $\N=\{1,2,\ldots\}$, and all limits of real sequences are finite unless otherwise stated.
+
+\section{Real numbers}
+\source{Lectures 1--3, handwritten pp. 1--3}
+\subsection{Number systems and completeness}
+The standard inclusions are
+\[\N\subset\Z\subset\Q\subset\R\subset\C,\qquad \Q=\{m/n:m,n\in\Z,\ n\ne0\}.\]
+The rational numbers form an ordered field but are not complete (for instance $\sqrt{2}\notin\Q$). The real numbers form a complete ordered field. The complex numbers form a field but do not admit a compatible field ordering.
+\begin{definition}[Bounds]
+Let $A\subseteq\R$. An upper bound is a real $b$ such that $x\le b$ for every $x\in A$. A lower bound is a real $a$ such that $a\le x$ for every $x\in A$. The set is bounded if it has both. The least upper bound is $\sup A$; the greatest lower bound is $\inf A$.
+\end{definition}
+\begin{theorem}[Completeness property]
+Every nonempty subset of $\R$ which is bounded above has a supremum in $\R$. Equivalently, every nonempty subset bounded below has an infimum in $\R$.
+\end{theorem}
+\begin{example}
+For $A=\{1,1/2,1/3,\ldots\}$, $\sup A=1$ and $\inf A=0$. For $B=\{1/2,2/3,3/4,\ldots\}$, $\sup B=1$ and $\inf B=1/2$. A supremum need not belong to the set: when it does, it is the maximum. Similarly for the infimum and minimum.
+\end{example}
+\begin{note}[Characterisation of supremum]
+If $s=\sup A$, then $x\le s$ for all $x\in A$ and for each $\varepsilon>0$ some $x\in A$ satisfies $s-\varepsilon<x\le s$. Otherwise $s-\varepsilon$ would be an upper bound. The analogous property holds for the infimum.
+\end{note}
+\subsection{Order and absolute value}
+For $a<b$, $[a,b]=\{x:a\le x\le b\}$ and $(a,b)=\{x:a<x<b\}$; half-open intervals are defined similarly. The ordered-field rules include
+\begin{align*}
+ x>0&\Rightarrow -x<0,\\
+ x>0,\ y<z&\Rightarrow xy<xz,\\
+ x<0,\ y<z&\Rightarrow xy>xz,\\
+ x\ne0&\Rightarrow x^2>0,\\
+ 0<x<y&\Rightarrow 0<1/y<1/x,\quad x^2<y^2,\\
+ x\le y,\ z\le w&\Rightarrow x+z\le y+w.
+\end{align*}
+\begin{definition}[Absolute value]
+\[|x|=\begin{cases}x,&x\ge0,\\-x,&x<0.\end{cases}\]
+\end{definition}
+Properties: $|x|\ge0$, $|x|=0\iff x=0$, $|-x|=|x|$, $|xy|=|x||y|$, $|x|^2=x^2$, and $-|x|\le x\le |x|$. For $r\ge0$, $|x|\le r\iff -r\le x\le r$.
+\begin{proposition}[Triangle inequality]
+For $x,y\in\R$, $|x+y|\le |x|+|y|$.
+\end{proposition}
+\begin{proof}
+Add $-|x|\le x\le |x|$ and $-|y|\le y\le |y|$ to obtain
+\[-(|x|+|y|)\le x+y\le |x|+|y|.\]
+The assertion follows by the absolute-value characterisation.
+\end{proof}
+\begin{corollary}[Reverse and generalised triangle inequalities]
+\[\big||x|-|y|\big|\le |x-y|\le |x|+|y|,\qquad
+\left|\sum_{i=1}^n x_i\right|\le\sum_{i=1}^n |x_i|.\]
+\end{corollary}
+\begin{proof}
+Apply the triangle inequality to $x=(x-y)+y$ and interchange $x,y$. The second bound follows by applying it to $x+(-y)$. For the finite sum use induction: the case $n=1$ is immediate, and
+\[\left|\sum_{i=1}^{n+1}x_i\right|\le\left|\sum_{i=1}^nx_i\right|+|x_{n+1}|\le\sum_{i=1}^{n+1}|x_i|.\]
+\end{proof}
+\section{Sequences}
+\source{Lectures 1 and 3--9, handwritten pp. 1, 4--17}
+\subsection{Sequences and their limits}
+A sequence $(x_n)_{n=1}^\infty$ is a function $\N\to\R$. Typical examples are $1/n$, $n/(n+1)$, $(-1)^n$ and $n^2$.
+\begin{definition}[Convergence]
+We write $x_n\to L$, or $\lim_{n\to\infty}x_n=L$, if
+\[\forall\varepsilon>0\ \exists m\in\N\ \forall n\ge m:\quad |x_n-L|<\varepsilon.\]
+Equivalently, all sufficiently late terms lie in $(L-\varepsilon,L+\varepsilon)$. A sequence without a finite limit is divergent.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[x=0.48cm,y=2cm]
+\draw[->] (0,0)--(16,0) node[right]{$n$};\draw[->] (0,0)--(0,1.35) node[above]{$x_n$};
+\fill[gray!13] (0,0.83) rectangle (15.5,1.17);
+\draw[dashed] (0,0.83)--(15.5,0.83) node[right]{$L-\varepsilon$};
+\draw[dashed] (0,1.17)--(15.5,1.17) node[right]{$L+\varepsilon$};
+\draw (0,1)--(15.5,1) node[right]{$L$};
+\foreach \n in {1,...,15}{\fill[blue!70!black] (\n,{\n/(\n+1)}) circle (1.4pt);}
+\draw[dotted] (6,0) node[below]{$m$}--(6,1.17);
+\end{tikzpicture}
+\end{center}
+\begin{example}[Direct proofs]
+If $x_n=c$ for all $n$, choose $m=1$. If $x_n=n$ for $n\le100$ and $x_n=c$ thereafter, choose $m=101$. Both limits equal $c$.
+
+For $x_n=1/n$, given $\varepsilon>0$ take $m=\lfloor1/\varepsilon\rfloor+1$. Then $n\ge m$ implies $|1/n-0|\le1/m<\varepsilon$.
+
+For $x_n=(n^2+1)/(n^2+n)$, note
+\[\left|\frac{n^2+1}{n^2+n}-1\right|=\frac{n-1}{n^2+n}<\frac1n.\]
+The same choice of $m$ proves convergence to $1$.
+\end{example}
+\begin{lemma}[Useful order facts]
+$x=y$ iff $|x-y|<\varepsilon$ for every $\varepsilon>0$. Also $x\le y$ iff $x-y<\varepsilon$ for every $\varepsilon>0$.
+\end{lemma}
+\begin{proof}
+The forward implications are immediate. If $x\ne y$, take $\varepsilon=|x-y|$ for the first statement. If $x>y$, take $\varepsilon=x-y$ for the second.
+\end{proof}
+\begin{proposition}[Uniqueness]
+A convergent sequence has exactly one limit.
+\end{proposition}
+\begin{proof}
+Suppose $x_n\to L_1$ and $x_n\to L_2$. Given $\varepsilon>0$, choose $m_i$ such that $|x_n-L_i|<\varepsilon/2$ for $n\ge m_i$. For $n\ge\max(m_1,m_2)$,
+\[|L_1-L_2|\le |L_1-x_n|+|x_n-L_2|<\varepsilon.\]
+Since $\varepsilon$ is arbitrary, $L_1=L_2$.
+\end{proof}
+\begin{example}[Divergence of $(-1)^n$]
+Suppose $(-1)^n\to L$. Choose $\varepsilon=1/2$. For sufficiently large even and odd indices we have $|1-L|<1/2$ and $|-1-L|<1/2$. Hence $2\le |1-L|+|-1-L|<1$, a contradiction.
+\end{example}
+\subsection{Algebra of limits and inequalities}
+\begin{proposition}[Absolute values]
+If $x_n\to L$, then $|x_n|\to |L|$.
+\end{proposition}
+\begin{proof}Use $\big||x_n|-|L|\big|\le |x_n-L|$ and the definition of convergence.\end{proof}
+\begin{proposition}[Algebra of limits]
+If $x_n\to L_x$ and $y_n\to L_y$, then
+\begin{align*}
+ x_n+y_n&\to L_x+L_y,& x_n-y_n&\to L_x-L_y,\\
+ x_ny_n&\to L_xL_y,& x_n/y_n&\to L_x/L_y\quad(L_y\ne0).
+\end{align*}
+In the quotient, $y_n\ne0$ for all sufficiently large $n$.
+\end{proposition}
+\begin{proof}[Proof of addition]
+For $\varepsilon>0$ choose $m_1,m_2$ to make each error less than $\varepsilon/2$. For $n\ge\max(m_1,m_2)$,
+\[|(x_n+y_n)-(L_x+L_y)|\le |x_n-L_x|+|y_n-L_y|<\varepsilon.\]
+\end{proof}
+\supp{completion of algebra rules}
+For products, convergent sequences are bounded (proved below). With $|x_n|\le B$,
+\[|x_ny_n-L_xL_y|\le B|y_n-L_y|+|L_y||x_n-L_x|\to0.\]
+For reciprocals, eventually $|y_n|\ge |L_y|/2$ and
+\[\left|\frac1{y_n}-\frac1{L_y}\right|\le \frac{2}{|L_y|^2}|y_n-L_y|\to0.\]
+The remaining assertions follow from multiplication and addition.
+\begin{lemma}[Squeeze lemma]
+If $a_n\le x_n\le b_n$ eventually and $a_n,b_n\to L$, then $x_n\to L$.
+\end{lemma}
+\begin{proof}
+For sufficiently large $n$, $L-\varepsilon<a_n\le x_n\le b_n<L+\varepsilon$. Thus $|x_n-L|<\varepsilon$.
+\end{proof}
+\begin{proposition}[Limits preserve inequalities]
+If $x_n\to L_x$, $y_n\to L_y$ and $x_n\le y_n$ eventually, then $L_x\le L_y$. In particular, $x_n\ge0$ implies $L_x\ge0$, and $a\le x_n\le b$ implies $a\le L_x\le b$.
+\end{proposition}
+\begin{proof}
+For large $n$, $L_x-\varepsilon/2<x_n\le y_n<L_y+\varepsilon/2$. Hence $L_x-L_y<\varepsilon$ for arbitrary $\varepsilon>0$.
+\end{proof}
+\begin{note}Strict inequalities need not be preserved: $-1/n<1/n$ for every $n$, yet both limits are zero.\end{note}
+\subsection{Bounded and monotone sequences}
+\begin{definition}
+A sequence is bounded if $\exists B\ge0$ such that $|x_n|\le B$ for every $n$. It is monotone increasing if $x_n\le x_{n+1}$, decreasing if $x_n\ge x_{n+1}$, and monotone if either holds.
+\end{definition}
+\begin{proposition}Every convergent sequence is bounded.\end{proposition}
+\begin{proof}
+If $x_n\to L$, choose $m$ with $|x_n-L|<1$ for $n\ge m$. Then $|x_n|<1+|L|$ for such $n$. Set
+\[B=\max\{ |x_1|,\ldots,|x_{m-1}|,1+|L|\}.\]
+This bounds the entire sequence.
+\end{proof}
+\begin{theorem}[Monotone convergence theorem (MCT)]
+A monotone real sequence converges iff it is bounded. For increasing sequences the limit is $\sup\{x_n:n\in\N\}$; for decreasing sequences it is the infimum.
+\end{theorem}
+\begin{proof}
+Assume $(x_n)$ is increasing and bounded. Let $L=\sup\{x_n:n\in\N\}$. For $\varepsilon>0$, some $x_m>L-\varepsilon$. For $n\ge m$,
+\[L-\varepsilon<x_m\le x_n\le L,\quad |x_n-L|<\varepsilon.\]
+The decreasing case follows by applying this to $(-x_n)$. The converse is the preceding proposition.
+\end{proof}
+\subsection{Recursively defined sequences: Newton's method}
+\begin{example}[Computation of $\sqrt2$]
+Newton's iteration is $x_{n+1}=x_n-f(x_n)/f'(x_n)$. For $f(x)=x^2-2$ choose $x_1=2$ and set
+\[x_{n+1}=x_n-\frac{x_n^2-2}{2x_n}=\frac{x_n^2+2}{2x_n}.\]
+We show $x_n\to\sqrt2$.
+\end{example}
+\begin{proof}
+By induction $x_n>0$, since $x_1>0$ and the recursive expression is positive whenever $x_n>0$. Moreover $x_1^2-2>0$, and
+\[x_{n+1}^2-2=\frac{(x_n^2+2)^2-8x_n^2}{4x_n^2}=\frac{(x_n^2-2)^2}{4x_n^2}>0.\]
+Thus $x_n-x_{n+1}=(x_n^2-2)/(2x_n)>0$. The sequence is decreasing and bounded below by zero, so MCT gives a limit $L\ge0$. Taking limits in $2x_nx_{n+1}=x_n^2+2$ yields $2L^2=L^2+2$, hence $L=\sqrt2$.
+\end{proof}
+\subsection{Subsequences and Bolzano--Weierstrass}
+\begin{definition}[Subsequence]
+If $n_1<n_2<\cdots$ are natural numbers, $(x_{n_i})_{i=1}^\infty$ is a subsequence of $(x_n)$. In particular $n_i\ge i$.
+\end{definition}
+For $x_n=1/n$ and $n_i=3i$, the subsequence is $1/3,1/6,1/9,\ldots$. For $x_n=\sin(n\pi/2)$, choosing $n_i=4i-3$ gives a constant subsequence equal to $1$.
+\begin{proposition}Every subsequence of a convergent sequence converges to its original limit.\end{proposition}
+\begin{proof}Given $\varepsilon>0$, choose $m$ such that $|x_n-L|<\varepsilon$ for $n\ge m$. Since $n_i\ge i$, the same bound holds for $x_{n_i}$ when $i\ge m$.\end{proof}
+\begin{lemma}[Monotone subsequence / peak argument]
+Every real sequence has a monotone subsequence.
+\end{lemma}
+\begin{proof}
+Call $n$ a peak index if $x_n\ge x_k$ for all $k>n$.
+\begin{itemize}
+\item Infinitely many peaks: list their indices in increasing order $n_1<n_2<\cdots$. By definition, $x_{n_1}\ge x_{n_2}\ge\cdots$.
+\item Finitely many peaks: choose $n_1$ after the last peak (or $1$ if none). Since $n_1$ is not a peak, there exists $n_2>n_1$ with $x_{n_2}>x_{n_1}$. Repeat to construct an increasing subsequence.
+\end{itemize}
+\end{proof}
+\begin{theorem}[Bolzano--Weierstrass]
+Every bounded sequence in $\R$ has a convergent subsequence.
+\end{theorem}
+\begin{proof}The peak argument gives a monotone subsequence. It inherits boundedness, so converges by MCT.\end{proof}
+\subsection{Upper and lower limits}
+\begin{definition}
+For a bounded sequence define $a_n=\sup\{x_k:k\ge n\}$ and $b_n=\inf\{x_k:k\ge n\}$. Then
+\[\limsup_{n\to\infty}x_n=\lim_{n\to\infty}a_n,\qquad \liminf_{n\to\infty}x_n=\lim_{n\to\infty}b_n.\]
+\end{definition}
+\begin{proposition}The upper and lower limits exist for bounded sequences.\end{proposition}
+\begin{proof}The tails are nested, so $a_{n+1}\le a_n$ and $b_{n+1}\ge b_n$. Both sequences are bounded by bounds for $(x_n)$. Apply MCT.\end{proof}
+\begin{example}
+Let $x_n=(n+1)/n$ for odd $n$, and $x_n=0$ for even $n$. Then $b_n=0$ and $a_n$ is the value at the first odd index at or after $n$. Hence $\liminf x_n=0$ and $\limsup x_n=1$. Tail suprema and infima need not themselves be terms of the original sequence (e.g. the tail infima of $1/n$ are zero).
+\end{example}
+\begin{theorem}For a bounded sequence there are subsequences converging to its upper and lower limits. Furthermore $x_n$ converges iff $\liminf x_n=\limsup x_n$.\end{theorem}
+\begin{proof}[Supplementary proof]
+Let $A=\lim a_n$. Recursively choose $n_j>n_{j-1}$ with $a_{n_{j-1}+1}-1/j<x_{n_j}\le a_{n_{j-1}+1}$, taking $n_0=0$. Squeeze gives $x_{n_j}\to A$. Apply the same reasoning to $-x_n$ for the lower limit. If the two agree, $b_n\le x_n\le a_n$ gives convergence; if $x_n$ converges, both tail bounds converge to its limit by the definition.
+\end{proof}
+\subsection{Cauchy sequences}
+\begin{definition}[Cauchy sequence]
+$(x_n)$ is Cauchy if
+\[\forall\varepsilon>0\ \exists m\in\N\ \forall k,\ell\ge m:\quad |x_k-x_\ell|<\varepsilon.\]
+\end{definition}
+\begin{example}
+For $1/n$, choose $m=\lfloor2/\varepsilon\rfloor+1$, giving $|1/k-1/\ell|\le1/k+1/\ell<\varepsilon$ for $k,\ell\ge m$. The sequence $(-1)^n$ is not Cauchy: arbitrarily late even and odd terms differ by $2$.
+\end{example}
+\begin{proposition}A Cauchy sequence is bounded.\end{proposition}
+\begin{proof}Choose $m$ using $\varepsilon=1$. For $k\ge m$, $|x_k|\le|x_k-x_m|+|x_m|<1+|x_m|$. The finite initial segment can be included in the bound.\end{proof}
+\begin{theorem}[Cauchy criterion / completeness of $\R$]
+A real sequence is convergent iff it is Cauchy.
+\end{theorem}
+\begin{proof}
+If $x_n\to L$, choose $m$ with $|x_n-L|<\varepsilon/2$ for $n\ge m$. Then $|x_k-x_\ell|\le|x_k-L|+|x_\ell-L|<\varepsilon$.
+
+Conversely, a Cauchy sequence is bounded, so Bolzano--Weierstrass gives $x_{n_j}\to L$. Fix $\varepsilon>0$. Take $m$ with $|x_k-x_\ell|<\varepsilon/2$ for $k,\ell\ge m$, then choose a fixed $j$ with $n_j\ge m$ and $|x_{n_j}-L|<\varepsilon/2$. For every $n\ge m$,
+\[|x_n-L|\le|x_n-x_{n_j}|+|x_{n_j}-L|<\varepsilon.\]
+\end{proof}
+\section{Series}
+\source{Lectures 10--12, handwritten pp. 18--23}
+\subsection{Partial sums and the Cauchy criterion}
+\begin{definition}[Series]
+For a sequence $(x_n)$, the expression $\sum_{n=1}^\infty x_n$ is initially formal. Define the partial sums $S_k=\sum_{n=1}^k x_n$. The series converges to $S$ if $S_k\to S$; otherwise it diverges.
+\end{definition}
+\begin{example}[Geometric series]
+For $r\ne1$, multiplying the finite sum by $r$ and subtracting gives
+\[S_k=\sum_{n=0}^k r^n=\frac{1-r^{k+1}}{1-r}.\]
+If $|r|<1$, $r^{k+1}\to0$ and $\sum_{n=0}^\infty r^n=1/(1-r)$. For $|r|\ge1$ the terms fail to converge to zero, so the series diverges.
+\end{example}
+\begin{proposition}[Cauchy criterion for series]
+The series $\sum x_n$ converges iff for every $\varepsilon>0$ there exists $M\in\N$ such that for all $k>\ell\ge M$,
+\[\left|\sum_{i=\ell+1}^k x_i\right|<\varepsilon.\]
+\end{proposition}
+\begin{proof}This is precisely the Cauchy criterion for $(S_k)$ because $S_k-S_\ell=\sum_{i=\ell+1}^k x_i$.\end{proof}
+\begin{corollary}[Necessary condition]
+If $\sum x_n$ converges, then $x_n\to0$.
+\end{corollary}
+\begin{proof}Take $k=\ell+1$ in the Cauchy criterion.\end{proof}
+\begin{note}The converse is false, as the harmonic series demonstrates.\end{note}
+\begin{proposition}For $x_n\ge0$, $\sum x_n$ converges iff its partial sums are bounded above.\end{proposition}
+\begin{proof}The partial sums are monotone increasing, so apply MCT.\end{proof}
+\begin{example}[Harmonic series]
+The series $\sum_{n=1}^\infty1/n$ diverges. Grouping into blocks with powers of two, we have
+\[S_{2^k}=1+\sum_{j=1}^k\sum_{m=2^{j-1}+1}^{2^j}\frac1m
+\ge 1+\sum_{j=1}^k\frac{2^{j-1}}{2^j}=1+\frac{k}{2}.\]
+The partial sums are unbounded, although $1/n\to0$.
+\end{example}
+\subsection{Comparison and absolute convergence}
+\begin{proposition}[Comparison test]
+Let $0\le x_n\le y_n$ for all sufficiently large $n$. If $\sum y_n$ converges then $\sum x_n$ converges. Equivalently, if $\sum x_n$ diverges then $\sum y_n$ diverges.
+\end{proposition}
+\begin{proof}Ignore the finite initial segment. The partial sums of $x_n$ are increasing and bounded above by the sum of $y_n$. Apply MCT. The second statement is the contrapositive.\end{proof}
+\begin{theorem}[$p$-series test]
+The series $\sum_{n=1}^\infty n^{-p}$ converges iff $p>1$.
+\end{theorem}
+\begin{proof}For $p\le1$, $n^{-p}\ge1/n$, so comparison gives divergence. For $p>1$, the integral test proved in Section~\ref{sec:improper} gives convergence.\end{proof}
+\begin{example}Since $0\le 1/(n^2+n+1)\le 1/n^2$, the series with these terms converges.\end{example}
+\begin{definition}[Absolute and conditional convergence]
+A series is absolutely convergent if $\sum |x_n|$ converges; it is conditionally convergent if $\sum x_n$ converges but $\sum |x_n|$ diverges.
+\end{definition}
+\begin{proposition}Absolute convergence implies convergence.\end{proposition}
+\begin{proof}The Cauchy criterion applied to $\sum |x_n|$ gives, for large $k>\ell$,
+\[\left|\sum_{i=\ell+1}^k x_i\right|\le\sum_{i=\ell+1}^k |x_i|<\varepsilon.\]
+Apply the Cauchy criterion again.\end{proof}
+\subsection{Ratio, root and alternating series tests}
+\begin{theorem}[Ratio test]
+Suppose $x_n\ne0$ eventually and $L=\lim_{n\to\infty}|x_{n+1}/x_n|$ exists (possibly infinite). If $L<1$ the series converges absolutely; if $L>1$ it diverges. The case $L=1$ is inconclusive.
+\end{theorem}
+\begin{proof}[Proof completion]
+If $L<1$, choose $L<q<1$. Eventually $|x_{n+1}|\le q|x_n|$, hence $|x_{N+j}|\le |x_N|q^j$, and geometric comparison gives absolute convergence. If $L>1$, choose $1<q<L$, so eventually $|x_{n+1}|\ge q|x_n|$ and the terms cannot tend to zero.
+\end{proof}
+\begin{theorem}[Root test]
+Let $L=\limsup_{n\to\infty}|x_n|^{1/n}$. If $L<1$, the series converges absolutely; if $L>1$, it diverges. The case $L=1$ is inconclusive.
+\end{theorem}
+\begin{proof}[Proof completion]
+If $L<1$, choose $L<q<1$; eventually $|x_n|^{1/n}<q$, and compare $|x_n|$ with $q^n$. If $L>1$, choose $1<q<L$; infinitely many indices satisfy $|x_n|>q^n$, violating the necessary condition.
+\end{proof}
+\begin{example}
+The root test gives absolute convergence of $\sum ((2n+1)/(3n+2))^n$ since the root limit is $2/3$. Reversing the fraction gives divergence since the root limit is $3/2$.
+\end{example}
+\begin{theorem}[Alternating series test]
+If $x_n\ge0$, $x_{n+1}\le x_n$ and $x_n\to0$, then $\sum_{n=1}^\infty(-1)^nx_n$ converges.
+\end{theorem}
+\begin{proof}[Proof completion]
+The even partial sums are decreasing, the odd partial sums increasing, and the odd sums are bounded above by the even sums. Both have limits by MCT, and their difference tends to zero since $x_n\to0$. Hence the whole sequence of partial sums converges.
+\end{proof}
+\begin{example}The alternating harmonic series $\sum (-1)^n/n$ is conditionally convergent: it passes the alternating test but its absolute series is harmonic.\end{example}
+\subsection{Rearrangements}
+\begin{definition}A rearrangement of $\sum x_n$ is $\sum x_{\sigma(n)}$ for a bijection $\sigma:\N\to\N$. For example, swapping adjacent pairs yields $x_2+x_1+x_4+x_3+\cdots$.\end{definition}
+\begin{theorem}Every rearrangement of an absolutely convergent series converges absolutely and has the original sum.\end{theorem}
+\begin{proof}[Proof completion]
+Given $\varepsilon>0$, choose $N$ so $\sum_{n>N}|x_n|<\varepsilon$. For sufficiently large $m$, the first $m$ rearranged terms include all original indices $1,\dots,N$. The difference between the rearranged partial sum and the original sum consists only of omitted terms with indices larger than $N$, and its absolute value is at most $\varepsilon$. Applying the same argument to $(|x_n|)$ proves absolute convergence.
+\end{proof}
+\begin{remark}[Conditional convergence]
+The alternating harmonic series can be rearranged to converge to any prescribed real number: add positive terms until the partial sum exceeds the target, then negative terms until it falls below it, and repeat. Each sign subseries has infinite magnitude, and the overshoots vanish since the individual terms tend to zero.
+\end{remark}
+\section{Limits of functions and continuity}
+\source{Lectures 12--17, handwritten pp. 23--32}
+\subsection{Cluster points and limits}
+\begin{definition}[Cluster point]
+A point $c\in\R$ is a cluster point of $S\subseteq\R$ if for every $\delta>0$,
+\[((c-\delta,c+\delta)\cap S)\setminus\{c\}\ne\varnothing.\]
+The point need not lie in $S$.
+\end{definition}
+\begin{definition}[$\varepsilon$--$\delta$ limit]
+Let $f:S\to\R$ and let $c$ be a cluster point of $S$. We say $\lim_{x\to c}f(x)=L$ if
+\[\forall\varepsilon>0\ \exists\delta>0\ \forall x\in S:\quad 0<|x-c|<\delta\Rightarrow |f(x)-L|<\varepsilon.\]
+The value $f(c)$ is irrelevant to this definition.
+\end{definition}
+\begin{example}[Direct limit calculations]
+For $f(x)=(x-1)/2$, $c=3$, $L=1$, we have $|f(x)-1|=|x-3|/2$. Take $\delta=\varepsilon$. For $f(x)=mx+b$ and $m\ne0$, take $\delta=\varepsilon/|m|$; if $m=0$, any positive $\delta$ works.
+
+Let $f(x)=x^2$ for $x\ne4$ and $f(4)=-7$. We claim $\lim_{x\to4}f(x)=16$. If $0<|x-4|<1$, then $|x+4|<9$. Take $\delta=\min\{1,\varepsilon/9\}$. For $0<|x-4|<\delta$,
+\[|f(x)-16|=|x-4||x+4|<9\delta\le\varepsilon.\]
+\end{example}
+\begin{proposition}The limit at a cluster point, if it exists, is unique.\end{proposition}
+\begin{proof}If $L_1,L_2$ are limits, choose $\delta_i$ for tolerance $\varepsilon/2$. By the cluster-point property, there is an $x\in S$ satisfying $0<|x-c|<\min(\delta_1,\delta_2)$. Then $|L_1-L_2|<\varepsilon$ by the triangle inequality.\end{proof}
+\subsection{Sequential limits}
+\begin{theorem}[Sequential characterisation]
+$\lim_{x\to c}f(x)=L$ iff for every sequence $(x_n)$ in $S\setminus\{c\}$ with $x_n\to c$, we have $f(x_n)\to L$.
+\end{theorem}
+\begin{proof}
+$(\Rightarrow)$ Given $\varepsilon>0$, choose $\delta$ from the function-limit definition. Since $x_n\to c$, eventually $0<|x_n-c|<\delta$, hence $|f(x_n)-L|<\varepsilon$.
+
+$(\Leftarrow)$ Use the contrapositive. If the function-limit condition fails, there is $\varepsilon_0>0$ such that for every $\delta>0$ some $x\in S$ satisfies $0<|x-c|<\delta$ but $|f(x)-L|\ge\varepsilon_0$. Take $\delta=1/n$ and choose such an $x_n$. Then $x_n\to c$ but $f(x_n)\not\to L$.
+\end{proof}
+\begin{example}[Oscillatory limits]
+For $x_n=1/(n\pi+\pi/2)$, $x_n\to0$ but $\sin(1/x_n)=(-1)^n$. Consequently $\lim_{x\to0}\sin(1/x)$ does not exist. Along $\widetilde{x}_n=1/(n\pi)$ the function values are zero, illustrating why a single sequence cannot establish a limit.
+
+However, $|x\sin(1/x)|\le |x|$, and therefore $\lim_{x\to0}x\sin(1/x)=0$ by squeeze (or by applying the sequence squeeze theorem to every $x_n\to0$).
+\end{example}
+\begin{proposition}[Algebra of function limits]
+If $f(x)\to L_f$ and $g(x)\to L_g$ as $x\to c$, then $f\pm g\to L_f\pm L_g$, $fg\to L_fL_g$, and $f/g\to L_f/L_g$ if $L_g\ne0$. The inequality and squeeze results carry over as well.
+\end{proposition}
+\begin{proof}Apply the corresponding sequence results to $f(x_n)$ and $g(x_n)$ for arbitrary $x_n\to c$, then use the sequential characterisation.\end{proof}
+\subsection{Continuity}
+\begin{definition}[Continuity at a point]
+Let $f:S\to\R$ and $c\in S$. The function is continuous at $c$ if for every $\varepsilon>0$ there is $\delta>0$ such that
+\[x\in S,\ |x-c|<\delta\Rightarrow |f(x)-f(c)|<\varepsilon.\]
+At a cluster point this means $\lim_{x\to c}f(x)=f(c)$, equivalently $f(c+h)-f(c)\to0$ as $h\to0$ in the domain. The sequential version is $x_n\to c\Rightarrow f(x_n)\to f(c)$. The function is continuous on $S$ if it is continuous at every point of $S$.
+\end{definition}
+\begin{example}
+The function $|x-5|/(x-5)$ is not defined at $5$, hence cannot be continuous there. For $f:(0,\infty)\to\R$, $f(x)=1/x$, if $x_n\to c>0$, then $f(x_n)\to1/c=f(c)$ by the algebra of limits.
+\end{example}
+\begin{proposition}Every polynomial is continuous on $\R$; sums, products and quotients (where denominators are nonzero) of continuous functions are continuous.\end{proposition}
+\begin{proof}If $x_n\to c$, each power $x_n^k\to c^k$ by the product rule for limits. Therefore $\sum_{k=0}^d a_kx_n^k\to\sum_{k=0}^d a_kc^k$. The other assertions follow from the algebra of limits.\end{proof}
+\begin{proposition}[Composition]If $f$ is continuous at $c$ and $g$ at $f(c)$, then $g\circ f$ is continuous at $c$.\end{proposition}
+\begin{proof}For $x_n\to c$, we have $f(x_n)\to f(c)$, hence $g(f(x_n))\to g(f(c))$.\end{proof}
+\subsection{Continuity on a closed bounded interval}
+\begin{theorem}[Boundedness theorem]\label{thm:boundedcontinuous}
+A continuous $f:[a,b]\to\R$ is bounded.
+\end{theorem}
+\begin{proof}[Supplementary proof]
+If $f$ were unbounded, choose $x_n\in[a,b]$ with $|f(x_n)|>n$. Bolzano--Weierstrass gives a subsequence $x_{n_j}\to c\in[a,b]$. Continuity implies $f(x_{n_j})\to f(c)$, contradicting unboundedness of its absolute values.
+\end{proof}
+\begin{theorem}[Extreme value theorem (EVT)]
+A continuous function $f:[a,b]\to\R$ attains its minimum and maximum on $[a,b]$.
+\end{theorem}
+\begin{proof}By Theorem~\ref{thm:boundedcontinuous}, $A=\{f(x):x\in[a,b]\}$ has a finite supremum $W$. Choose $x_n\in[a,b]$ satisfying $W-1/n<f(x_n)\le W$. Bolzano--Weierstrass yields a subsequence $x_{n_j}\to c\in[a,b]$. Squeeze gives $f(x_{n_j})\to W$, and continuity gives $f(x_{n_j})\to f(c)$. Uniqueness gives $f(c)=W$. Apply the same argument to $-f$ for the minimum.\end{proof}
+\begin{theorem}[Intermediate value theorem (IVT)]
+Let $f:[a,b]\to\R$ be continuous. If $y$ lies strictly between $f(a)$ and $f(b)$, then some $c\in(a,b)$ satisfies $f(c)=y$.
+\end{theorem}
+\begin{proof}[Bisection method]
+First assume $f(a)<0<f(b)$. Set $a_1=a$, $b_1=b$ and $m_n=(a_n+b_n)/2$. If $f(m_n)=0$, stop. Otherwise define
+\[(a_{n+1},b_{n+1})=\begin{cases}(a_n,m_n),&f(m_n)>0,\\(m_n,b_n),&f(m_n)<0.\end{cases}\]
+Then $a_n$ increases, $b_n$ decreases, $f(a_n)<0<f(b_n)$ and $b_n-a_n=2^{1-n}(b-a)$. MCT gives limits $a^*,b^*$ and their difference is zero. Let $c=a^*=b^*$. By continuity, $f(c)\le0$ and $f(c)\ge0$, so $f(c)=0$. Neither endpoint is a zero, hence $c\in(a,b)$. In the general case apply this argument to $f-y$ or $y-f$.
+\end{proof}
+\begin{example}For $f(x)=x^3-2x^2+x-1$, $f(1)=-1$ and $f(2)=1$. IVT gives a root in $(1,2)$.\end{example}
+\begin{remark}The hypotheses matter. The continuous $1/x$ on $(0,1)$ is unbounded; $1-e^{-x}$ on $[0,\infty)$ does not attain its supremum. A discontinuous sawtooth $x-\lfloor x\rfloor$ on $[0,2]$ does not attain its supremum either.\end{remark}
+\subsection{Uniform continuity}
+\begin{definition}
+A function $f:S\to\R$ is uniformly continuous if
+\[\forall\varepsilon>0\ \exists\delta>0\ \forall x,y\in S:\quad |x-y|<\delta\Rightarrow |f(x)-f(y)|<\varepsilon.\]
+Ordinary continuity allows $\delta$ to depend on the point $c$ as well as $\varepsilon$; uniform continuity requires the same $\delta(\varepsilon)$ to work everywhere on the domain.
+\end{definition}
+Uniform continuity implies continuity, but not conversely.
+\begin{example}On $[a,1]$ with $a>0$, $|1/x-1/y|\le |x-y|/a^2$, so $\delta=a^2\varepsilon$ works. On $(0,1]$ use $x_n=1/(2n)$ and $y_n=1/n$: their distance tends to zero but the difference in their reciprocals equals $n$. Hence the reciprocal function is not uniformly continuous on $(0,1]$.\end{example}
+\supp{First Half, section 4.4}
+\begin{definition}[Lipschitz continuity]$f$ is Lipschitz continuous if some $K\ge0$ satisfies $|f(x)-f(y)|\le K|x-y|$ for all $x,y\in S$.\end{definition}
+\begin{proposition}Lipschitz continuity implies uniform continuity.\end{proposition}
+\begin{proof}For $K>0$ take $\delta=\varepsilon/K$. For $K=0$ the function is constant.\end{proof}
+\begin{theorem}[Uniform continuity on compact intervals]
+Every continuous $f:[a,b]\to\R$ is uniformly continuous.
+\end{theorem}
+\begin{proof}[Supplementary proof]
+If not, some $\varepsilon_0>0$ and sequences $x_n,y_n\in[a,b]$ satisfy $|x_n-y_n|<1/n$ and $|f(x_n)-f(y_n)|\ge\varepsilon_0$. Extract $x_{n_j}\to c\in[a,b]$ by Bolzano--Weierstrass. Then $y_{n_j}\to c$ by triangle inequality. Continuity forces both function-value sequences to converge to $f(c)$, a contradiction.
+\end{proof}
+\section{Differentiation in one dimension}
+\source{Lectures 17--20, handwritten pp. 33--41}
+\subsection{Derivatives}
+\begin{definition}[Derivative]
+Let $I$ be an interval and $c$ an interior point. The difference quotient is
+\[Q_{f,c}(x)=\frac{f(x)-f(c)}{x-c},\qquad x\ne c.\]
+The function $f:I\to\R$ is differentiable at $c$ if the finite limit $\lim_{x\to c}Q_{f,c}(x)$ exists. This limit is denoted $f'(c)$, equivalently $\lim_{h\to0}(f(c+h)-f(c))/h$.
+\end{definition}
+\begin{example}
+For $f(x)=x^2$, the quotient is $(x^2-c^2)/(x-c)=x+c$, giving $f'(c)=2c$. For $f(x)=|x|$, the quotient at $0$ equals $1$ on the right and $-1$ on the left, hence the derivative does not exist there.
+\end{example}
+\begin{proposition}[Differentiability implies continuity]
+If $f$ is differentiable at $c$, then $f$ is continuous at $c$.
+\end{proposition}
+\begin{proof}
+By the algebra of limits,
+\[\lim_{x\to c}(f(x)-f(c))=\lim_{x\to c}Q_{f,c}(x)(x-c)=f'(c)\cdot0=0.\]
+\end{proof}
+\begin{example}[Differentiable but derivative not continuous]
+Set $f(x)=x^2\sin(1/x)$ for $x\ne0$ and $f(0)=0$. At zero, $Q_{f,0}(x)=x\sin(1/x)\to0$, so $f'(0)=0$. Elsewhere
+\[f'(x)=2x\sin(1/x)-\cos(1/x).\]
+The cosine term oscillates near zero, while the first term vanishes. Thus $f'$ is not continuous at zero. Differentiability does not imply continuous differentiability.
+\end{example}
+\subsection{Differentiation rules}
+\begin{proposition}[Linearity and product rule]
+If $f,g$ are differentiable at $c$ and $\alpha\in\R$, then
+\[(\alpha f)'(c)=\alpha f'(c),\quad(f+g)'(c)=f'(c)+g'(c),\quad(fg)'(c)=f(c)g'(c)+f'(c)g(c).\]
+\end{proposition}
+\begin{proof}
+Linearity follows by writing the difference quotients and taking limits. For the product,
+\begin{align*}
+Q_{fg,c}(x)&=\frac{f(x)g(x)-f(c)g(c)}{x-c}\\
+&=f(x)Q_{g,c}(x)+g(c)Q_{f,c}(x).
+\end{align*}
+Take limits using continuity of $f$ at $c$.
+\end{proof}
+\begin{theorem}[Chain rule]
+If $g$ is differentiable at $c$ and $f$ at $d=g(c)$, then $h=f\circ g$ is differentiable at $c$ with $h'(c)=f'(g(c))g'(c)$.
+\end{theorem}
+\begin{proof}
+Define continuous-at-the-base-point extensions of the difference quotients:
+\[V(x)=\begin{cases}Q_{g,c}(x),&x\ne c,\\g'(c),&x=c,\end{cases}\quad
+U(y)=\begin{cases}Q_{f,d}(y),&y\ne d,\\f'(d),&y=d.\end{cases}\]
+Then $f(y)-f(d)=U(y)(y-d)$ and $g(x)-g(c)=V(x)(x-c)$ hold even at the base points. Thus for $x\ne c$,
+\[Q_{h,c}(x)=U(g(x))V(x).\]
+As $x\to c$, $g(x)\to d$, so $U(g(x))\to f'(d)$ and $V(x)\to g'(c)$. This argument avoids division by $g(x)-g(c)$ when it is zero.
+\end{proof}
+\begin{corollary}[Quotient rule]
+If $g(c)\ne0$ and both functions are differentiable at $c$, then
+\[\left(\frac fg\right)'(c)=\frac{f'(c)g(c)-f(c)g'(c)}{g(c)^2}.\]
+\end{corollary}
+\begin{proof}The reciprocal $u(w)=1/w$ has $u'(w)=-1/w^2$ by its difference quotient. Apply the chain and product rules to $f\cdot(u\circ g)$.\end{proof}
+\subsection{Local extrema and mean value theorems}
+\begin{definition}[Local extremum]
+A local maximum at $c\in S$ means some $\delta>0$ satisfies $f(x)\le f(c)$ for all $x\in S$ with $|x-c|<\delta$. Reverse the inequality for a local minimum.
+\end{definition}
+\begin{lemma}[Fermat's theorem]
+If $f:(a,b)\to\R$ is differentiable at a local extremum $c\in(a,b)$, then $f'(c)=0$.
+\end{lemma}
+\begin{proof}
+At a local maximum, $f(x)-f(c)\le0$ near $c$. For $x>c$, $Q_{f,c}(x)\le0$; for $x<c$, $Q_{f,c}(x)\ge0$. Taking the right and left limits yields $f'(c)\le0$ and $f'(c)\ge0$. For a minimum apply the result to $-f$.
+\end{proof}
+\begin{theorem}[Rolle's theorem]
+If $f$ is continuous on $[a,b]$, differentiable on $(a,b)$ and $f(a)=f(b)$, then there is $c\in(a,b)$ with $f'(c)=0$.
+\end{theorem}
+\begin{proof}
+EVT provides a maximum and minimum. If $f$ is constant, any interior point suffices. Otherwise some interior value is greater or less than the common endpoint value, so one of the absolute extrema occurs at an interior point. Apply Fermat's theorem.
+\end{proof}
+\begin{theorem}[Mean value theorem (MVT)]
+If $f$ is continuous on $[a,b]$ and differentiable on $(a,b)$, then some $c\in(a,b)$ satisfies
+\[f'(c)=\frac{f(b)-f(a)}{b-a}.\]
+\end{theorem}
+\begin{proof}
+Define $g(x)=f(x)-f(b)-\frac{f(b)-f(a)}{b-a}(x-b)$. Then $g(a)=g(b)=0$, and $g$ satisfies the regularity assumptions of Rolle's theorem. Thus for some $c$, $g'(c)=0$, giving the stated identity.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.52cm]
+\draw[->] (0,0)--(7,0) node[right]{$x$};\draw[->] (0,0)--(0,6.6) node[above]{$f(x)$};
+\draw[thick,blue!65!black,domain=1:6,samples=70] plot (\x,{.45+.065*(\x-1)^3-.12*(\x-1)^2+.1*(\x-1)});
+\draw[red!75!black] (1,.45)--(6,6.075);
+\pgfmathsetmacro{\cc}{1+(.24+sqrt(.24*.24+4*.195*1.025))/(2*.195)}
+\pgfmathsetmacro{\yc}{.45+.065*(\cc-1)^3-.12*(\cc-1)^2+.1*(\cc-1)}
+\draw[dashed,red!75!black] ({\cc-1.1},{\yc-1.2375})--({\cc+1.1},{\yc+1.2375});\fill (\cc,\yc) circle (2pt) node[above left]{$c$};\fill (1,.45) circle (2pt) node[below]{$a$};\fill (6,6.075) circle (2pt) node[right]{$b$};
+\end{tikzpicture}
+\end{center}
+\supp{First Half, section 5.2: consequences of MVT}
+If $f'=0$ on an interval, $f$ is constant there. If $f'>0$ everywhere, $f$ is strictly increasing, and if $f'<0$ it is strictly decreasing. If $|f'|\le K$ everywhere, MVT gives $|f(x)-f(y)|\le K|x-y|$, hence Lipschitz continuity. These follow by applying MVT to the interval with endpoints $x,y$.
+\subsection{Inverse function theorem in one dimension}
+\begin{lemma}If $f$ is differentiable and one-to-one near $x_0$ with $f'(x_0)=0$, then its inverse cannot be differentiable at $f(x_0)$.\end{lemma}
+\begin{proof}If it were, the chain rule applied to $f^{-1}(f(x))=x$ would imply $(f^{-1})'(f(x_0))f'(x_0)=1$, a contradiction.\end{proof}
+\begin{lemma}The image of an interval under a continuous function is an interval. A continuous strictly monotone function on an interval is invertible onto its image, and its inverse is continuous and strictly monotone.\end{lemma}
+\begin{proof}
+The image is an interval by IVT. Assume $f$ is increasing (otherwise use $-f$). Strict increase gives injectivity; surjectivity onto the image is automatic. For $y_1<y_2$, the corresponding inverse values must be ordered the same way, proving strict increase. To prove continuity at an interior image point $y_0=f(x_0)$, bracket $x_0$ by $x_-,x_+$ in the domain within $\varepsilon$ of $x_0$. Then $f(x_-)<y_0<f(x_+)$, and every $y$ sufficiently close to $y_0$ has $x_-<f^{-1}(y)<x_+$. At included endpoints use the available one-sided bracket.
+\end{proof}
+\begin{theorem}[Inverse function theorem]
+Suppose $f:(a,b)\to\R$ is continuously differentiable and $f'(x_0)\ne0$. Then there is an open interval $I$ containing $x_0$ on which $f$ is invertible. Writing $J=f(I)$ and $g=(f|_I)^{-1}:J\to I$,
+\[g'(y)=\frac{1}{f'(g(y))},\qquad y\in J.\]
+\end{theorem}
+\begin{proof}
+Assume $f'(x_0)>0$. By continuity of $f'$, there is an open interval $I$ around $x_0$ with $f'(x)>0$ throughout (e.g. take tolerance $f'(x_0)/2$). By MVT $f$ is strictly increasing on $I$, so it has a continuous inverse onto the interval $J$. The case $f'(x_0)<0$ is analogous.
+
+Fix $b_0\in J$ and let $a_0=g(b_0)$. For $y\ne b_0$, set $x=g(y)$. As $y\to b_0$, continuity of $g$ implies $x\to a_0$. Therefore
+\[\begin{aligned}
+g'(b_0)&=\lim_{y\to b_0}\frac{g(y)-g(b_0)}{y-b_0}\\
+&=\lim_{x\to a_0}\frac{x-a_0}{f(x)-f(a_0)}=\frac1{f'(a_0)}.
+\end{aligned}\]
+\end{proof}
+\begin{example}For $f(x)=x+\cos x$, $f'(0)=1\ne0$ and $f(0)=1$. Thus the local inverse $g$ exists near $1$ and $g'(1)=1/f'(0)=1$.\end{example}
+\section{Darboux integration}
+\source{Lectures 21--24, handwritten pp. 42--55}
+\subsection{Partitions and Darboux sums}
+Let $a<b$ and $f:[a,b]\to\R$ be bounded, not necessarily continuous.
+\begin{definition}[Partition]
+A partition is a finite set $P=\{x_0,\ldots,x_n\}$ with $a=x_0<x_1<\cdots<x_n=b$. Put $\Delta x_i=x_i-x_{i-1}$, and define
+\[m_i=\inf_{x\in[x_{i-1},x_i]}f(x),\qquad M_i=\sup_{x\in[x_{i-1},x_i]}f(x).\]
+The lower and upper Darboux sums are
+\[L(f,P)=\sum_{i=1}^n m_i\Delta x_i,\qquad U(f,P)=\sum_{i=1}^n M_i\Delta x_i.\]
+A partition $P'$ is a refinement of $P$ when $P\subseteq P'$.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.0cm]
+\foreach \a/\b/\lo/\hi in {0/1/.7/1.5,1/2.4/1.5/2.3,2.4/4/1.3/2.3,4/5.5/1.3/2.5}{
+\fill[blue!17] (\a,0) rectangle (\b,\hi);\fill[red!35] (\a,0) rectangle (\b,\lo);\draw[gray] (\a,0) rectangle (\b,\hi);\draw[gray] (\a,0) rectangle (\b,\lo);}
+\draw[very thick] plot[smooth] coordinates {(0,.7)(1,1.5)(2.1,2.3)(2.4,2.2)(3.3,1.55)(4,1.3)(4.7,1.65)(5.5,2.5)};
+\draw[->] (-.25,0)--(6,0);\draw[->] (0,0)--(0,3);
+\foreach \x/\t in {0/a,1/x_1,2.4/x_2,4/x_3,5.5/b}{\node[below] at (\x,0) {$\t$};}
+\node[blue!65!black] at (4.55,2.85){Upper sum};\node[red!65!black] at (2.6,.42){Lower sum};
+\end{tikzpicture}
+\end{center}
+\begin{lemma}[Bounds]
+If $m\le f(x)\le M$ for all $x\in[a,b]$, then
+\[m(b-a)\le L(f,P)\le U(f,P)\le M(b-a).\]
+\end{lemma}
+\begin{proof}Multiply $m\le m_i\le M_i\le M$ by $\Delta x_i>0$ and sum, using $\sum\Delta x_i=b-a$.\end{proof}
+\begin{lemma}[Refinement inequalities]
+If $P\subseteq P'$, then $L(f,P)\le L(f,P')$ and $U(f,P)\ge U(f,P')$.
+\end{lemma}
+\begin{proof}
+It suffices to add one point $\gamma\in(x_{j-1},x_j)$. The old infimum $m_j$ is at most the infima $m',m''$ of the two smaller intervals. Therefore
+\[m_j(x_j-x_{j-1})\le m'(\gamma-x_{j-1})+m''(x_j-\gamma).\]
+All other terms are unchanged. The upper sum argument reverses the inequality for suprema. Repeat for finitely many inserted points.
+\end{proof}
+\begin{lemma}For any partitions $P_1,P_2$, $L(f,P_1)\le U(f,P_2)$.\end{lemma}
+\begin{proof}The common refinement $P=P_1\cup P_2$ gives $L(f,P_1)\le L(f,P)\le U(f,P)\le U(f,P_2)$.\end{proof}
+\subsection{Integrability}
+\begin{definition}[Lower and upper integrals]
+Define
+\[\underline{I}(f)=\sup_P L(f,P),\qquad \overline{I}(f)=\inf_P U(f,P).\]
+The function is Darboux integrable if $\underline{I}(f)=\overline{I}(f)$, and their common value is $\int_a^b f(x)\dd x$.
+\end{definition}
+\begin{lemma}$\underline{I}(f)\le\overline{I}(f)$.\end{lemma}
+\begin{proof}Each $U(f,P_2)$ is an upper bound for all lower sums. Thus $\underline{I}(f)\le U(f,P_2)$ for all $P_2$, and taking their infimum proves the result.\end{proof}
+\begin{example}For $f(x)=c$ on $[0,1]$, every partition has $m_i=M_i=c$, so $L(f,P)=U(f,P)=c$. Thus $\int_0^1 c\dd x=c$. More generally $\int_a^b c\dd x=c(b-a)$.\end{example}
+\begin{theorem}[Darboux criterion]
+A bounded function $f:[a,b]\to\R$ is integrable iff
+\[\forall\varepsilon>0\ \exists P:\quad U(f,P)-L(f,P)<\varepsilon.\]
+\end{theorem}
+\begin{proof}
+$(\Leftarrow)$ Set $\alpha=\overline I(f)-\underline I(f)\ge0$. If $\alpha>0$, choose $P$ with $U(f,P)-L(f,P)<\alpha$. But $L(f,P)\le\underline I(f)\le\overline I(f)\le U(f,P)$, so $\alpha\le U(f,P)-L(f,P)<\alpha$, a contradiction.
+
+$(\Rightarrow)$ Suppose the common integral is $I$. Given $\varepsilon>0$, choose $P_1$ with $L(f,P_1)>I-\varepsilon/2$ and $P_2$ with $U(f,P_2)<I+\varepsilon/2$. Set $Q=P_1\cup P_2$. Then
+\[I-\varepsilon/2<L(f,P_1)\le L(f,Q)\le U(f,Q)\le U(f,P_2)<I+\varepsilon/2.\]
+Subtract to obtain $U(f,Q)-L(f,Q)<\varepsilon$.
+\end{proof}
+\begin{example}[Dirichlet function]
+On $[0,1]$, let $f(x)=1$ for rational $x$ and $0$ otherwise. Every nondegenerate subinterval contains both rational and irrational numbers, so every partition has $m_i=0$, $M_i=1$. Thus $U(f,P)-L(f,P)=1$ for all $P$, violating the criterion (take $\varepsilon=1/2$). The function is not integrable.
+\end{example}
+\begin{example}[An isolated jump]
+Let $f:[0,2]\to\R$ equal $1$ for $x<1$, $1/2$ at $1$, and $0$ for $x>1$. Choose $0<\delta<\min(1,\varepsilon/2)$ and $P=\{0,1-\delta,1+\delta,2\}$. Then $L(f,P)=1-\delta$, $U(f,P)=1+\delta$ and $U-L=2\delta<\varepsilon$. Thus $f$ is integrable and $\int_0^2f=1$.
+\end{example}
+\begin{theorem}[Continuous functions are integrable]
+Every continuous $f:[a,b]\to\R$ is Darboux integrable.
+\end{theorem}
+\begin{proof}Uniform continuity gives $\delta>0$ such that $|f(x)-f(y)|<\varepsilon/(b-a)$ whenever $|x-y|<\delta$. Choose an equally spaced partition with mesh $(b-a)/n<\delta$. By EVT, on each closed subinterval the infimum and supremum are attained; their difference is less than $\varepsilon/(b-a)$. Thus
+\[U(f,P)-L(f,P)=\sum_i(M_i-m_i)\Delta x_i<\frac{\varepsilon}{b-a}\sum_i\Delta x_i=\varepsilon.\]
+\end{proof}
+\begin{theorem}[Finitely many discontinuities]
+A bounded function on $[a,b]$ continuous except at finitely many points is integrable.
+\end{theorem}
+\begin{proof}[Completion of handwritten proof]
+Assume $|f|\le B$ with $B>0$. Cover the finitely many discontinuities by finitely many intervals of total length less than $\varepsilon/(4B)$, including their endpoints in a partition and ensuring no discontinuity lies at an endpoint separating a good and bad interval (except possibly $a,b$). On the bad subintervals the oscillation is at most $2B$, giving total contribution less than $\varepsilon/2$. On the remaining finitely many closed subintervals $f$ is continuous and therefore uniformly continuous. Refine each so the oscillation is below $\varepsilon/(2(b-a))$. Their total contribution is at most $\varepsilon/2$. Hence the Darboux criterion holds.
+\end{proof}
+\begin{theorem}[Monotone functions]
+Every monotone function $f:[a,b]\to\R$ is integrable.
+\end{theorem}
+\begin{proof}Suppose $f$ is nondecreasing. Let $x_i=a+i(b-a)/n$. Then $m_i=f(x_{i-1})$, $M_i=f(x_i)$, and
+\[U(f,P)-L(f,P)=\frac{b-a}{n}\sum_{i=1}^n(f(x_i)-f(x_{i-1}))=\frac{(b-a)(f(b)-f(a))}{n}.\]
+Choose $n> (b-a)(f(b)-f(a))/\varepsilon$. For a nonincreasing function apply the same reasoning with reversed endpoint differences.\end{proof}
+\subsection{Properties of the integral}
+\begin{theorem}[Integral properties]
+For integrable $f,g$ on $[a,b]$ and $k\in\R$,
+\begin{align*}
+\int_a^b kf&=k\int_a^b f,&\int_a^b(f+g)&=\int_a^b f+\int_a^b g,\\
+f\le g&\Rightarrow\int_a^b f\le\int_a^b g,&\left|\int_a^b f\right|&\le\int_a^b|f|.
+\end{align*}
+Here $kf$, $f+g$ and $|f|$ are integrable. If $d\in[a,b]$, integrability restricts to $[a,d]$ and $[d,b]$, and conversely integrability on both subintervals gives integrability on $[a,b]$, with
+\[\int_a^b f=\int_a^d f+\int_d^b f.\]
+Set $\int_a^a f=0$ and $\int_b^a f=-\int_a^b f$.
+\end{theorem}
+\begin{note}For absolute values, the reverse triangle inequality shows that the oscillation of $|f|$ on each interval is at most the oscillation of $f$. The Darboux criterion therefore gives integrability, and $-|f|\le f\le|f|$ gives the integral inequality.\end{note}
+\begin{theorem}[Mean value theorem for integrals]
+If $f:[a,b]\to\R$ is continuous, there exists $c\in[a,b]$ with
+\[\int_a^b f(x)\dd x=f(c)(b-a).\]
+\end{theorem}
+\begin{proof}By EVT there are minimum and maximum values $m,M$. Integral monotonicity gives $m\le(b-a)^{-1}\int_a^b f\le M$. IVT gives a point attaining this average value.\end{proof}
+\begin{theorem}[Fundamental theorem of calculus (FTC)]
+If $f$ is continuous on $[a,b]$, define $F(x)=\int_a^x f(t)\dd t$. Then $F'(x)=f(x)$ on $(a,b)$ (with one-sided derivatives at the endpoints), and
+\[\int_a^b f(t)\dd t=G(b)-G(a)\]
+for any antiderivative $G$ continuous on $[a,b]$ and differentiable on $(a,b)$.
+\end{theorem}
+\begin{proof}Fix $x\in(a,b)$ and small nonzero $h$. By additivity,
+\[\frac{F(x+h)-F(x)}{h}=\frac1h\int_x^{x+h}f(t)\dd t=f(c_h),\]
+where $c_h$ lies between $x$ and $x+h$ by the integral MVT, also for negative $h$ using orientation. As $h\to0$, $c_h\to x$ and continuity yields $f(c_h)\to f(x)$. Hence $F'=f$. Since $G'-F'=0$, MVT implies $G-F$ is constant. Therefore $G(b)-G(a)=F(b)-F(a)=\int_a^b f$.\end{proof}
+\subsection{Improper integrals and the integral test}\label{sec:improper}
+\begin{definition}[Improper integrals]
+If $f$ is integrable on $[a+\eta,b]$ for every $0<\eta<b-a$, define
+\[\int_a^b f(x)\dd x=\lim_{\eta\downarrow0}\int_{a+\eta}^b f(x)\dd x\]
+provided the finite limit exists. Define the right-endpoint case similarly. If $f$ is integrable on $[a,B]$ for every $B>a$, define
+\[\int_a^\infty f(x)\dd x=\lim_{B\to\infty}\int_a^B f(x)\dd x.\]
+For the whole real line, split at any finite $c$: both $\int_{-\infty}^c f$ and $\int_c^\infty f$ must converge separately. Interior singularities are handled by splitting the integral in the same way.
+\end{definition}
+\begin{example}The integral $\int_{-\infty}^\infty x\dd x$ diverges since $\int_0^B x\dd x=B^2/2\to\infty$. The symmetric integrals $\int_{-B}^B x\dd x=0$ do not establish convergence; this is only a principal value.\end{example}
+\begin{example}At the singular endpoint zero,
+\[\int_0^1\frac{\dd x}{\sqrt{x}}=\lim_{\eta\downarrow0}[2\sqrt{x}]_\eta^1=2.\]
+More generally, for $p\ne-1$, $\int_\eta^1 x^p\dd x=(1-\eta^{p+1})/(p+1)$. This has a finite limit $1/(p+1)$ iff $p>-1$. For $p=-1$, the expression is $-\log\eta\to\infty$. Similarly $\int_1^\infty x^{-p}\dd x=1/(p-1)$ iff $p>1$.\end{example}
+\begin{theorem}[Integral test]
+If $f:[1,\infty)\to\R$ is continuous, nonnegative and nonincreasing, then $\int_1^\infty f(x)\dd x$ and $\sum_{n=1}^\infty f(n)$ converge or diverge together.
+\end{theorem}
+\begin{proof}For $x\in[n,n+1]$, $f(n+1)\le f(x)\le f(n)$. Integrate and sum:
+\[\sum_{n=1}^N f(n+1)\le\int_1^{N+1} f(x)\dd x\le\sum_{n=1}^N f(n).\]
+If the improper integral converges, the increasing partial sums of the series are bounded by $f(1)+\int_1^\infty f$. Conversely, if the series converges, the increasing integrals $\int_1^B f$ are bounded above by the series sum (choose $N+1\ge B$). Monotonicity and completeness give a finite limit in each case.\end{proof}
+\begin{example}Apply the test to $f(x)=1/x$ for divergence of the harmonic series, and $f(x)=x^{-p}$ for $p>0$ to recover the $p$-series criterion. For $p\le0$ the terms do not tend to zero.\end{example}
+\section{Sequences and series of functions}
+\source{Lectures 25--27, handwritten pp. 56--64}
+\subsection{Pointwise and uniform convergence}
+Let $\Omega\subseteq\R$ and $f_n:\Omega\to\R$ for every $n\in\N$. For each fixed $x\in\Omega$, $(f_n(x))$ is an ordinary real sequence.
+\begin{definition}[Pointwise convergence]
+The sequence $(f_n)$ converges pointwise to $f$ on $\Omega$ if
+\[\forall x\in\Omega\ \forall\varepsilon>0\ \exists N\in\N\ \forall n\ge N:\quad |f_n(x)-f(x)|<\varepsilon.\]
+Here $N$ may depend on $x$ as well as $\varepsilon$.
+\end{definition}
+\begin{example}For $f_n(x)=x^n$ on $[0,1]$ the pointwise limit is
+\[f(x)=\begin{cases}0,&0\le x<1,\\1,&x=1.\end{cases}\]
+Although every $f_n$ is continuous, the pointwise limit is not continuous at $1$.\end{example}
+\begin{definition}[Uniform convergence]
+We write $f_n\rightrightarrows f$ on $\Omega$ if
+\[\forall\varepsilon>0\ \exists N\in\N\ \forall n\ge N\ \forall x\in\Omega:\quad |f_n(x)-f(x)|<\varepsilon.\]
+Equivalently, $\sup_{x\in\Omega}|f_n(x)-f(x)|\to0$. The crucial distinction is that $N$ must work for all $x$ simultaneously. Uniform convergence implies pointwise convergence.
+\end{definition}
+\begin{example}[Powers on restricted intervals]
+For $0<p<1$ and $x\in[0,p]$, $0\le x^n\le p^n$. Given $\varepsilon>0$ choose $N$ so $p^N<\varepsilon$; for example, $N>\log\varepsilon/\log p$ and $N\ge1$. Thus $x^n\rightrightarrows0$ on $[0,p]$.
+
+On $[0,1]$, choose $x_n=(3/4)^{1/n}<1$. Then $f(x_n)=0$ and $|f_n(x_n)-f(x_n)|=3/4$ for every $n$. Taking $\varepsilon=1/2$ disproves uniform convergence. The same construction works on $[0,1)$.
+\end{example}
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=3cm]
+\draw[->] (0,0)--(1.12,0) node[right]{$x$};\draw[->] (0,0)--(0,1.14) node[above]{$f_n(x)$};
+\foreach \n in {1,2,4,8,16}{\draw[blue!65!black,domain=0:1,samples=80] plot (\x,{pow(\x,\n)});}
+\draw[very thick,red!70!black] (0,0)--(0.98,0);\draw[red!70!black,fill=white] (1,0) circle (.6pt);\fill[red!70!black] (1,1) circle (.8pt);
+\node[below] at (1,0){$1$};\node[left] at (0,1){$1$};\node[anchor=west] at (.28,.85){$n=1,2,4,8,16$};
+\end{tikzpicture}
+\end{center}
+\begin{example}The sequence $f_n(x)=\sin^n x$ on $\R$ does not even converge pointwise at $x=3\pi/2$, where $f_n(x)=(-1)^n$. Thus it cannot converge uniformly on $\R$.\end{example}
+\begin{theorem}[Uniform limit of continuous functions]
+If every $f_n$ is continuous on $\Omega$ and $f_n\rightrightarrows f$, then $f$ is continuous on $\Omega$.
+\end{theorem}
+\begin{proof}Fix $x_0\in\Omega$ and $\varepsilon>0$. Choose one $N$ so $|f_N(y)-f(y)|<\varepsilon/3$ for all $y\in\Omega$. Continuity of $f_N$ at $x_0$ supplies $\delta>0$ such that $|f_N(x)-f_N(x_0)|<\varepsilon/3$ when $|x-x_0|<\delta$. Hence
+\[\begin{aligned}
+|f(x)-f(x_0)|&\le |f(x)-f_N(x)|+|f_N(x)-f_N(x_0)|\\&\quad+|f_N(x_0)-f(x_0)|<\varepsilon.
+\end{aligned}\]
+\end{proof}
+\subsection{Interchange of limits and integration}
+\begin{example}[Pointwise convergence is insufficient]
+Let $f_n(x)=n^2x(1-x^2)^n$ on $[0,1]$. By $u=1-x^2$,
+\[\int_0^1 f_n(x)\dd x=\frac{n^2}{2}\int_0^1 u^n\dd u=\frac{n^2}{2(n+1)}\to\infty.\]
+For $x=0,1$ the function values are zero. For $0<x<1$, the ratio of successive terms tends to $1-x^2<1$, so $f_n(x)\to0$. Thus $\int_0^1\lim_n f_n=0$, which differs from the limit of integrals. Convergence is not uniform: taking $x_n=1/\sqrt n$ gives $f_n(x_n)=n^{3/2}(1-1/n)^n\to\infty$.
+\end{example}
+\begin{theorem}[Interchanging limit and integral]
+If each $f_n$ is integrable on $[a,b]$ and $f_n\rightrightarrows f$, then $f$ is integrable and
+\[\lim_{n\to\infty}\int_a^b f_n(x)\dd x=\int_a^b f(x)\dd x.\]
+\end{theorem}
+\begin{proof}
+For integrability, choose $N$ so $\sup|f_N-f|<\varepsilon/(4(b-a))$, and a partition with $U(f_N,P)-L(f_N,P)<\varepsilon/2$. On every subinterval the oscillation of $f$ is at most that of $f_N$ plus $2\sup|f-f_N|$. Consequently $U(f,P)-L(f,P)<\varepsilon$. The function $f$ is bounded since it is uniformly close to bounded $f_N$.
+
+For the limit identity, given $\varepsilon>0$ choose $N$ so $|f_n(x)-f(x)|<\varepsilon/(2(b-a))$ for all $x$ and $n\ge N$. Then
+\[\left|\int_a^b f_n-\int_a^b f\right|\le\int_a^b|f_n-f|\le\frac{\varepsilon}{2(b-a)}(b-a)<\varepsilon.\]
+\end{proof}
+\begin{example}For $0<p<1$, $x^n\rightrightarrows0$ on $[0,p]$, and indeed $\int_0^p x^n\dd x=p^{n+1}/(n+1)\to0$.\end{example}
+\subsection{Interchange of limits and differentiation}
+\begin{example}[Uniform convergence alone is insufficient]
+Let $f_n(x)=\sin(nx)/\sqrt n$. Since $|f_n(x)|\le1/\sqrt n$, $f_n\rightrightarrows0$ on $\R$. But $f_n'(x)=\sqrt n\cos(nx)$, which diverges at $x=0$. Thus the derivative of the limit need not equal a limit of derivatives.
+\end{example}
+\begin{theorem}[Uniform convergence of derivatives]
+Suppose $f_n$ are continuously differentiable on an interval, $f_n\to f$ pointwise, and $f_n'\rightrightarrows g$. Then $f$ is differentiable in the interior and $f'=g$.
+\end{theorem}
+\begin{proof}The uniform limit theorem implies $g$ is continuous. Fix $a,x$ in the interval. On the closed interval between them, the interchange of limit and integral and FTC give
+\[\int_a^x g(t)\dd t=\lim_{n\to\infty}\int_a^x f_n'(t)\dd t=\lim_{n\to\infty}(f_n(x)-f_n(a))=f(x)-f(a).\]
+Differentiating by FTC gives $g(x)=f'(x)$.\end{proof}
+\begin{example}For $f_n(x)=\sin(nx)/n^2$, $|f_n(x)|\le1/n^2$ and $|f_n'(x)|=|\cos(nx)|/n\le1/n$. Both sequences converge uniformly to zero, consistent with the theorem.\end{example}
+\subsection{Uniform Cauchy criterion}
+\begin{definition}A sequence $(f_n)$ on $\Omega$ is uniformly Cauchy if
+\[\forall\varepsilon>0\ \exists N\in\N\ \forall n,m\ge N\ \forall x\in\Omega:\quad |f_n(x)-f_m(x)|<\varepsilon.\]
+\end{definition}
+\begin{theorem}A sequence of real-valued functions is uniformly convergent iff it is uniformly Cauchy.\end{theorem}
+\begin{proof}[Proof completion]
+If $f_n\rightrightarrows f$, use the triangle inequality with tolerance $\varepsilon/2$. Conversely, for each fixed $x$, $(f_n(x))$ is Cauchy in $\R$ and hence has a limit $f(x)$. Given $\varepsilon>0$, take $N$ from the uniform Cauchy condition with tolerance $\varepsilon/2$. For $n\ge N$ let $m\to\infty$ to obtain $|f_n(x)-f(x)|\le\varepsilon/2<\varepsilon$, for all $x$ using the same $N$.
+\end{proof}
+\begin{example}Let $f_n(x)=\sum_{k=0}^n x^k/2^k$ on $[0,1]$. For $m>n$,
+\[|f_m(x)-f_n(x)|\le\sum_{k=n+1}^m2^{-k}\le\sum_{k=n+1}^\infty2^{-k}=2^{-n}.\]
+Taking $N>\log_2(1/\varepsilon)$ proves the uniform Cauchy property. The uniform limit is $1/(1-x/2)$.\end{example}
+\subsection{Series of functions}
+\begin{definition}For functions $f_n:\Omega\to\R$, define $S_k(x)=\sum_{n=1}^k f_n(x)$. The series $\sum f_n$ converges pointwise (respectively uniformly) if $(S_k)$ converges pointwise (respectively uniformly).\end{definition}
+\begin{theorem}[Weierstrass $M$-test]
+If $|f_n(x)|\le M_n$ for all $x\in\Omega$ and $\sum M_n$ converges with $M_n\ge0$, then $\sum f_n$ converges uniformly on $\Omega$ (and absolutely at every point).
+\end{theorem}
+\begin{proof}Since $\sum M_n$ converges, for every $\varepsilon>0$ there is $N$ with $\sum_{k=n+1}^m M_k<\varepsilon$ for $m>n\ge N$. For all $x\in\Omega$,
+\[|S_m(x)-S_n(x)|\le\sum_{k=n+1}^m|f_k(x)|\le\sum_{k=n+1}^m M_k<\varepsilon.\]
+The partial sums are uniformly Cauchy. Absolute convergence follows from comparison at each fixed $x$.\end{proof}
+\begin{example}The series $\sum_{n=1}^\infty\sin(nx)/n^2$ converges uniformly on $\R$ by the $M$-test with $M_n=1/n^2$.\end{example}
+\begin{theorem}[Properties of series of functions]
+Let $\sum_{n=1}^\infty f_n$ converge pointwise to $f$ on $[a,b]$.
+\begin{enumerate}
+\item If the convergence is uniform and each $f_n$ is continuous, then $f$ is continuous.
+\item If the convergence is uniform and each $f_n$ is integrable, then $f$ is integrable and $\int_a^b f=\sum_{n=1}^\infty\int_a^b f_n$.
+\item If each $f_n$ is continuously differentiable and $\sum f_n'$ converges uniformly, then $f'=\sum f_n'$ in the interior.
+\end{enumerate}
+\end{theorem}
+\begin{proof}Apply the corresponding sequence theorems to the partial sums $S_k=\sum_{n=1}^k f_n$, using linearity of finite sums for integration and differentiation.\end{proof}
+\begin{example}For $0<p<1$, $F(x)=\sum_{n=1}^\infty x^n/n^2$ on $[-p,p]$ is continuous by the $M$-test since $|x^n/n^2|\le p^n/n^2$. The derivative terms are bounded by $p^{n-1}/n$, whose series converges by the ratio test. Therefore $F'(x)=\sum_{n=1}^\infty x^{n-1}/n$ in the interior.\end{example}
+\section{Taylor series and power series}
+\source{Lectures 28--29, handwritten pp. 65--70}
+\subsection{Taylor polynomials and series}
+\begin{definition}If $f$ is $n$ times differentiable at $a$, its $n$th Taylor polynomial about $a$ is
+\[P_{n,a}(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k,\qquad f^{(0)}=f.\]
+In particular $P_{0,a}(x)=f(a)$ and $P_{2,a}(x)=f(a)+f'(a)(x-a)+\frac12f''(a)(x-a)^2$. For infinitely differentiable $f$, its Taylor series is the formal infinite series with these coefficients. About $a=0$ it is called the Maclaurin series.
+\end{definition}
+\begin{example}For $f(x)=e^x$, all derivatives at zero equal $1$, hence $P_{n,0}(x)=1+x+x^2/2!+\cdots+x^n/n!$.\end{example}
+\begin{theorem}[Taylor's theorem: integral remainder]
+Suppose $f$ has $n+1$ continuous derivatives on an open interval $I$ containing $a,x$. Then
+\[f(x)=P_{n,a}(x)+R_{n,a}(x),\qquad R_{n,a}(x)=\int_a^x\frac{f^{(n+1)}(t)}{n!}(x-t)^n\dd t.\]
+\end{theorem}
+\begin{proof}Induct on $n$. For $n=0$, FTC gives $f(x)=f(a)+\int_a^x f'(t)\dd t$. Suppose the result holds for $n$ and $f$ has $n+2$ continuous derivatives. Integration by parts yields
+\[\begin{aligned}
+R_{n,a}(x)&=\left[-\frac{f^{(n+1)}(t)(x-t)^{n+1}}{(n+1)!}\right]_a^x\\&\quad+\int_a^x\frac{f^{(n+2)}(t)(x-t)^{n+1}}{(n+1)!}\dd t\\
+&=\frac{f^{(n+1)}(a)}{(n+1)!}(x-a)^{n+1}+R_{n+1,a}(x).
+\end{aligned}\]
+Adding $P_{n,a}$ yields $P_{n+1,a}+R_{n+1,a}$, completing the induction.
+\end{proof}
+\begin{lemma}For infinitely differentiable $f$ on $I$, $P_{n,a}(x)\to f(x)$ iff $R_{n,a}(x)\to0$.\end{lemma}
+\begin{proof}Use the identity $R_{n,a}(x)=f(x)-P_{n,a}(x)$.\end{proof}
+\begin{definition}[Analyticity]
+An infinitely differentiable function is analytic at $a$ if its Taylor series about $a$ converges to $f(x)$ for every $x$ in some open interval containing $a$.
+\end{definition}
+\begin{lemma}[Lagrange form of the remainder]
+Under the hypotheses of Taylor's theorem, for $x\ne a$ there is $z$ strictly between $a$ and $x$ with
+\[R_{n,a}(x)=\frac{f^{(n+1)}(z)}{(n+1)!}(x-a)^{n+1}.\]
+\end{lemma}
+\begin{proof}Assume $x>a$. By EVT, $m\le f^{(n+1)}(t)\le M$ on $[a,x]$, where $m,M$ are attained. Since the weight $(x-t)^n/n!$ is nonnegative, integration gives
+\[m\frac{(x-a)^{n+1}}{(n+1)!}\le R_{n,a}(x)\le M\frac{(x-a)^{n+1}}{(n+1)!}.\]
+The weighted average $R_{n,a}(x)(n+1)!/(x-a)^{n+1}$ lies between $m,M$. If $m<M$, it lies strictly between them (by continuity and positivity of the weight in the interior). IVT gives an interior $z$ with this value; if $m=M$, any interior $z$ works. For $x<a$, reverse orientation and use the positive weight $(t-x)^n/n!$ on $[x,a]$, obtaining the same formula.\end{proof}
+\begin{example}[Maclaurin expansions]
+For every $x\in\R$,
+\begin{align*}
+\sin x&=\sum_{k=0}^\infty\frac{(-1)^kx^{2k+1}}{(2k+1)!},\\
+\cos x&=\sum_{k=0}^\infty\frac{(-1)^kx^{2k}}{(2k)!},\\
+e^x&=\sum_{k=0}^\infty\frac{x^k}{k!}.
+\end{align*}
+The sine and cosine derivatives have magnitude at most $1$, giving $|R_{n,0}(x)|\le |x|^{n+1}/(n+1)!$. For the exponential, use $e^{\max(0,x)}|x|^{n+1}/(n+1)!$. Each bound tends to zero for fixed $x$ by the ratio test applied to the factorial terms. Thus the series equal the functions, not merely formal expansions.
+\end{example}
+\subsection{Power series}
+\begin{definition}A power series about $b$ has the form $\sum_{n=0}^\infty a_n(x-b)^n$. It always converges at $b$.\end{definition}
+\begin{theorem}[Convergence and differentiation of power series]
+Suppose $\sum_{n=0}^\infty a_nr^n$ converges for some $r>0$. Then for each $0<p<r$, $\sum a_nx^n$ converges uniformly and absolutely on $[-p,p]$. The derivative series $\sum_{n=1}^\infty na_nx^{n-1}$ also converges uniformly and absolutely there, and the sum $F$ is differentiable on $(-r,r)$ with
+\[F'(x)=\sum_{n=1}^\infty na_nx^{n-1}.\]
+\end{theorem}
+\begin{proof}Convergence at $r$ implies $a_nr^n\to0$, so $|a_nr^n|\le M$ for some $M$. For $|x|\le p$,
+\[|a_nx^n|\le M(p/r)^n.\]
+The majorant is summable by the geometric series, so use the $M$-test. Likewise
+\[|na_nx^{n-1}|\le\frac{M}{r}n(p/r)^{n-1},\]
+whose series converges by the ratio test. Apply the theorem on differentiation of series of functions. Since $p<r$ is arbitrary, the derivative identity holds throughout $(-r,r)$. A translation handles series centred at $b\ne0$.\end{proof}
+\begin{example}[Interval of convergence]
+For $\sum_{n=1}^\infty x^n/n^2$, the absolute ratio tends to $|x|$, so it converges absolutely for $|x|<1$ and diverges for $|x|>1$. At $x=\pm1$ it converges absolutely by the $p$-series test. The interval of convergence is $[-1,1]$.
+\end{example}
+\begin{theorem}[Power series are their own Taylor series]
+If $F(x)=\sum_{n=0}^\infty a_n(x-b)^n$ converges on $(b-R,b+R)$ with $R>0$, then $F$ is infinitely differentiable there and
+\[a_k=\frac{F^{(k)}(b)}{k!}.\]
+\end{theorem}
+\begin{proof}Repeated termwise differentiation is justified on each smaller closed interval by the previous theorem (or the same geometric majorant with a polynomial factor in $n$). This gives
+\[F^{(k)}(x)=\sum_{n=k}^\infty\frac{n!}{(n-k)!}a_n(x-b)^{n-k}.\]
+At $x=b$ every term vanishes except $n=k$, so $F^{(k)}(b)=k!a_k$.\end{proof}
+\section{Vector functions and multivariable limits}
+\source{Lectures 30--32, handwritten pp. 71--80}
+\subsection{Euclidean space}
+For column vectors $x=(x_1,\ldots,x_n)^T$, $y=(y_1,\ldots,y_n)^T\in\R^n$, define the inner product and Euclidean norm by
+\[\ip{x}{y}=\sum_{i=1}^n x_i y_i,\qquad \norm{x}=\sqrt{\ip{x}{x}}=\left(\sum_{i=1}^n x_i^2\right)^{1/2}.\]
+Then $\norm{x}=0\iff x=0$, $\ip{x}{0}=0$, and $\ip{x}{y}=0$ does not imply either vector is zero (e.g. $(1,0)^T$ and $(0,1)^T$). Also $\norm{\lambda x}=|\lambda|\norm{x}$ and $|x_i|\le\norm{x}$.
+\begin{theorem}[Cauchy--Schwarz inequality]
+For $x,y\in\R^n$, $|\ip{x}{y}|\le\norm{x}\norm{y}$.
+\end{theorem}
+\begin{proof}If $y=0$ the result is immediate. Otherwise, for $\lambda\in\R$,
+\[0\le\norm{x+\lambda y}^2=\norm{y}^2\lambda^2+2\ip{x}{y}\lambda+\norm{x}^2.\]
+Since this quadratic is nonnegative for every real $\lambda$, its discriminant is nonpositive:
+\[4\ip{x}{y}^2-4\norm{x}^2\norm{y}^2\le0.\]
+Taking square roots gives the result.\end{proof}
+\begin{theorem}[Triangle inequality]
+$\norm{x+y}\le\norm{x}+\norm{y}$.
+\end{theorem}
+\begin{proof}By Cauchy--Schwarz,
+\[\norm{x+y}^2=\norm{x}^2+2\ip{x}{y}+\norm{y}^2\le(\norm{x}+\norm{y})^2.\]
+Take square roots.\end{proof}
+\begin{definition}[Vector functions]
+A map $f:\Omega\subseteq\R^n\to\R^m$ can be written $f(x)=(f_1(x),\ldots,f_m(x))^T$, where each $f_i:\Omega\to\R$ is a scalar component.
+\end{definition}
+\begin{example}For $f(x_1,x_2)=(\sqrt{1-x_1^2-x_2^2},x_1+x_2)^T$, the natural real domain is $\{x\in\R^2:x_1^2+x_2^2\le1\}$.\end{example}
+\begin{definition}[Balls and limit points]
+For $a\in\R^n$ and $r>0$,
+\[B_r(a)=\{x\in\R^n:\norm{x-a}<r\},\qquad \overline B_r(a)=\{x\in\R^n:\norm{x-a}\le r\}.\]
+A point $a\in\R^n$ is a limit point of $\Omega$ if every $B_r(a)$ contains some $x\in\Omega\setminus\{a\}$.
+\end{definition}
+\begin{example}Every point in the closed unit ball is a limit point of the open unit ball. For $\Omega=B_2(0)\setminus\{0\}$ in $\R^2$, the limit points form $\overline B_2(0)$. For $\Omega=\{0\}\cup\{1/n:n\in\N\}$, the only limit point is $0$.\end{example}
+\subsection{Limits and continuity}
+\begin{definition}[Multivariable limit]
+Let $f:\Omega\subseteq\R^n\to\R^m$ and $a$ be a limit point of $\Omega$. We say $\lim_{x\to a}f(x)=b$ if
+\[\forall\varepsilon>0\ \exists\delta>0\ \forall x\in\Omega:\quad 0<\norm{x-a}<\delta\Rightarrow\norm{f(x)-b}<\varepsilon.\]
+The function is continuous at $a\in\Omega$ if for every $\varepsilon>0$ there exists $\delta>0$ such that $\norm{x-a}<\delta$ implies $\norm{f(x)-f(a)}<\varepsilon$ for all $x\in\Omega$.
+\end{definition}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[thick,gray] plot[smooth cycle] coordinates {(-2,-.8)(-1.8,1.4)(0,1.9)(2,1.2)(1.9,-1.2)(-.3,-1.5)};
+\node at (-1.2,1.2){$\Omega$};\fill (0,0) circle (2pt) node[below]{$a$};\draw[dashed,blue] (0,0) circle (.8);\draw[blue,->] (0,0)--(.7,.38) node[midway,above]{$\delta$};\fill (.45,-.5) circle (2pt) node[right]{$x$};
+\draw[->,thick] (2.4,0)--(4.1,0) node[midway,above]{$f$};\draw[->] (5,-1.8)--(5,1.8) node[above]{$\R$};\fill (5,0) circle (2pt) node[right]{$L$};\draw[dashed,blue] (4.5,-.7)--(5.5,-.7) node[right]{$L-\varepsilon$};\draw[dashed,blue] (4.5,.7)--(5.5,.7) node[right]{$L+\varepsilon$};\fill (5,.36) circle (2pt) node[left]{$f(x)$};
+\end{tikzpicture}
+\end{center}
+\begin{example}For $f(x,y)=x+y$, $f(0,0)=0$. If $\norm{(x,y)}<\delta=\varepsilon/2$, then $|x+y|\le|x|+|y|\le2\norm{(x,y)}<\varepsilon$. Hence $f$ is continuous at the origin.\end{example}
+\begin{example}[Bounding rational functions]
+For $(x,y)\ne(0,0)$,
+\[\left|\frac{xy}{\sqrt{x^2+y^2}}\right|\le\frac{x^2+y^2}{2\sqrt{x^2+y^2}}=\tfrac12\norm{(x,y)},\]
+using $2|xy|\le x^2+y^2$. Taking $\delta=2\varepsilon$ proves the limit is zero. Similarly,
+\[\left|\frac{xy^2}{x^2+y^2}\right|\le |x|\le\norm{(x,y)},\]
+so $\delta=\varepsilon$ establishes a zero limit.\end{example}
+\begin{theorem}[Uniqueness and algebra of limits]
+A multivariable limit at a limit point is unique. If $f,g:\Omega\to\R^m$ have limits at $a$, the limits of $f+g$ and $cf$ are the sum and scalar multiple of the limits, for $c\in\R$. Scalar-valued limits satisfy the product, quotient (nonzero denominator limit), and squeeze rules.
+\end{theorem}
+\begin{proof}For uniqueness, choose $\delta_i$ with $\norm{f(x)-b_i}<\varepsilon/2$ when $0<\norm{x-a}<\delta_i$. By the limit-point property choose $x$ with distance less than both radii. The triangle inequality gives $\norm{b_1-b_2}<\varepsilon$. The algebra and squeeze proofs are the same estimates as in one dimension, using the norm triangle inequality for sums.\end{proof}
+\begin{theorem}[Componentwise convergence]
+For $f=(f_1,\ldots,f_m)^T$ and $b=(b_1,\ldots,b_m)^T$,
+\[\lim_{x\to a}f(x)=b\iff\lim_{x\to a}f_i(x)=b_i\quad(i=1,\ldots,m).\]
+\end{theorem}
+\begin{proof}If the vector limit holds, $|f_i(x)-b_i|\le\norm{f(x)-b}$ proves every component limit. Conversely, for $\varepsilon>0$ choose $\delta_i$ for component tolerance $\varepsilon/\sqrt m$. Set $\delta=\min_i\delta_i$. Then
+\[\norm{f(x)-b}=\left(\sum_{i=1}^m|f_i(x)-b_i|^2\right)^{1/2}<\varepsilon.\]
+\end{proof}
+\subsection{Composition and the two-path rule}
+\begin{theorem}[Composition with a continuous function]
+Let $g:U\subseteq\R^k\to\Omega\subseteq\R^n$, with $g(t)\to a\in\Omega$ as $t\to t_0$. If $f:\Omega\to\R^m$ is continuous at $a$, then $f(g(t))\to f(a)$.
+\end{theorem}
+\begin{proof}Given $\varepsilon>0$, continuity of $f$ supplies $\Delta>0$ such that $\norm{z-a}<\Delta$ implies $\norm{f(z)-f(a)}<\varepsilon$. The limit of $g$ supplies $\delta>0$ so $0<\norm{t-t_0}<\delta$ implies $\norm{g(t)-a}<\Delta$. Combine these two implications.\end{proof}
+\begin{corollary}[Two-path rule]
+If two paths $\gamma_1(t),\gamma_2(t)$ in $\Omega\setminus\{a\}$ tend to $a$ as $t\to t_0$ and the corresponding limits of $f(\gamma_i(t))$ are different, then $\lim_{x\to a}f(x)$ does not exist.
+\end{corollary}
+\begin{proof}If $f(x)\to L$, extend $f$ at $a$ by assigning the value $L$. The extended function is continuous at $a$. Applying the composition theorem to either path forces both path limits to equal $L$, a contradiction.\end{proof}
+\begin{example}[Different straight-line paths]
+Let $f(x,y)=(x^2+xy)/(x^2+y^2)$ away from $(0,0)$. Along $(0,t)$ its value is zero; along $(t,t)$ it is one. Hence the origin limit does not exist.
+
+For $f(x,y,z)=(xy+y^2+xz)/(x^2+y^2+z^2)$, the path $(0,0,t)$ gives $0$ and $(t,t,t)$ gives $1$, so the origin limit does not exist.\end{example}
+\begin{example}[Curved paths are sometimes necessary]
+Consider $f(x,y)=x^2/(y-x)$ on the domain $y\ne x$. Along each admissible straight line $y=mx$ with $m\ne1$, $f(t,mt)=t/(m-1)\to0$, and along the vertical axis the limit is also zero. Yet along $y=x+x^2$, $f(t,t+t^2)=1$ for $t\ne0$. Therefore the full limit does not exist. More generally, $y=x+x^2/z_0$ gives the constant $z_0$ for any $z_0\ne0$. Agreement along every straight line is not sufficient for a multivariable limit.\end{example}
+\section{Multivariable differentiation}
+\source{Lectures 33--34, handwritten pp. 81--87}
+\subsection{Linear maps and differentiability}
+\begin{lemma}[Matrix bound]
+For every $T\in\R^{m\times n}$ there exists $M\ge0$ such that $\norm{Th}\le M\norm{h}$ for all $h\in\R^n$.
+\end{lemma}
+\begin{proof}By Cauchy--Schwarz applied row by row,
+\[\begin{aligned}
+\norm{Th}^2&=\sum_{i=1}^m\left(\sum_{j=1}^n T_{ij}h_j\right)^2\\
+&\le\sum_{i=1}^m\left(\sum_{j=1}^n T_{ij}^2\right)\left(\sum_{j=1}^n h_j^2\right)\\
+&=\left(\sum_{i=1}^m\sum_{j=1}^nT_{ij}^2\right)\norm{h}^2.
+\end{aligned}\]
+Choose $M=\sqrt{\sum_{i,j}T_{ij}^2}$, the Frobenius norm of $T$.\end{proof}
+\begin{definition}[Open set]
+A set $\Omega\subseteq\R^n$ is open if for each $a\in\Omega$ some $\delta>0$ satisfies $B_\delta(a)\subseteq\Omega$.\end{definition}
+\begin{definition}[Total derivative]
+Let $\Omega\subseteq\R^n$ be open and $f:\Omega\to\R^m$. The function is differentiable at $a\in\Omega$ if some matrix $T\in\R^{m\times n}$ satisfies
+\[\lim_{h\to0}\frac{\norm{f(a+h)-f(a)-Th}}{\norm{h}}=0.\]
+The matrix $T=f'(a)=Df(a)$ represents the derivative. Equivalently,
+\[f(a+h)=f(a)+Th+R_a(h)\norm h,\quad R_a(h)\to0.\]
+In little-$o$ notation, $f(a+h)=f(a)+Th+o(\norm h)$. The derivative is the best first-order linear approximation at $a$.\end{definition}
+\begin{example}If $f(x)=Bx$ for a fixed $m\times n$ matrix $B$, the residual $f(a+h)-f(a)-Bh$ is identically zero, hence $f'(a)=B$ for every $a$. The same is true for affine maps $Bx+c$.\end{example}
+\begin{theorem}[Differentiability implies continuity]
+If $f$ is differentiable at $a$, then $f$ is continuous at $a$.
+\end{theorem}
+\begin{proof}Write $T=f'(a)$. From differentiability there exists $\Delta>0$ such that for $0<\norm h<\Delta$, $\norm{f(a+h)-f(a)-Th}<\norm h$. By the matrix bound $\norm{Th}\le M\norm h$. Then
+\[\norm{f(a+h)-f(a)}\le\norm{f(a+h)-f(a)-Th}+\norm{Th}\le (1+M)\norm h.\]
+Take $\delta=\min\{\Delta,\varepsilon/(1+M)\}$, reducing it if needed to stay within the domain. The result also holds at $h=0$.\end{proof}
+\subsection{Partial derivatives and the Jacobian}
+\begin{definition}[Partial derivatives]
+Let $f=(f_1,\ldots,f_m)^T$ and let $e_j$ be the $j$th coordinate vector of $\R^n$. Define
+\[\frac{\partial f_i}{\partial x_j}(a)=\lim_{t\to0}\frac{f_i(a+te_j)-f_i(a)}{t},\]
+provided the limit exists. Only the $j$th coordinate varies.\end{definition}
+\begin{definition}[Jacobian matrix]
+If all partial derivatives exist, define
+\[J_f(a)=\begin{pmatrix}
+\partial f_1/\partial x_1&\cdots&\partial f_1/\partial x_n\\
+\vdots&\ddots&\vdots\\
+\partial f_m/\partial x_1&\cdots&\partial f_m/\partial x_n
+\end{pmatrix}_{x=a}\in\R^{m\times n}.\]
+For $m=n$, its determinant is the Jacobian determinant. For $m=1$, $J_f$ is a row vector, the transpose of the gradient.\end{definition}
+\begin{example}For $f(x,y)=(x^2+xy,x+y^3)^T$,
+\[J_f(x,y)=\begin{pmatrix}2x+y&x\\1&3y^2\end{pmatrix},\qquad \det J_f(x,y)=6xy^2+3y^3-x.\]
+\end{example}
+\begin{theorem}[Derivative equals Jacobian]
+If $f$ is differentiable at $a$, then every partial derivative exists and $f'(a)=J_f(a)$. In particular, the total derivative is unique.
+\end{theorem}
+\begin{proof}Let $T$ satisfy the differentiability condition and write
+\[f(a+h)=f(a)+Th+R_a(h)\norm h,\qquad R_a(h)\to0.\]
+Take $h=te_j$ for nonzero $t$. Since $\norm{te_j}=|t|$,
+\[\frac{f(a+te_j)-f(a)}t=Te_j+R_a(te_j)\frac{|t|}{t}.\]
+The residual tends to zero in norm, because $|t|/t$ has magnitude one. Taking the $i$th component gives
+\[\frac{\partial f_i}{\partial x_j}(a)=(Te_j)_i=T_{ij}.\]
+Thus $T=J_f(a)$, which is independent of the choice of $T$.\end{proof}
+\begin{example}[Partial derivatives need not imply differentiability]
+Define
+\[f(x,y)=\begin{cases}xy/(x^2+y^2),&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}\]
+Both partial derivatives at the origin equal zero since the function vanishes along either axis. But along $y=x=t$ the value is $1/2$, so $f$ is not continuous at the origin and cannot be differentiable.
+
+Alternatively, if it were differentiable, its derivative would be $J_f(0,0)=(0,0)$. Along $h=(t,t)$, the residual quotient would be $1/(2\sqrt2|t|)$, which does not tend to zero.\end{example}
+\supp{Second Half, section 4.2: continuous partial derivatives}
+\begin{theorem}[Sufficient condition for differentiability]
+If all first partial derivatives of $f$ exist in an open neighbourhood of $a$ and are continuous at $a$, then $f$ is differentiable at $a$. In particular a $C^1$ map is differentiable on its domain.
+\end{theorem}
+\begin{proof}[Proof completion]
+It suffices to prove the result for a scalar component. For small $h$, telescope the change $f(a+h)-f(a)$ along the $n$ coordinate directions. By the one-dimensional MVT each increment is $h_j\partial_j f(\xi_j)$, with $\xi_j$ on its coordinate segment and $\norm{\xi_j-a}\le\norm h$. Hence the remainder after subtracting $J_f(a)h$ is
+\[\sum_{j=1}^n h_j(\partial_j f(\xi_j)-\partial_j f(a)).\]
+Divide its absolute value by $\norm h$ and use $|h_j|\le\norm h$. Each difference tends to zero by continuity. The vector result follows by applying the scalar estimate to finitely many components.\end{proof}
+\subsection{Multivariable chain rule}
+\begin{theorem}[Chain rule]
+Let $g:U\subseteq\R^n\to V\subseteq\R^m$ be differentiable at $a$ and $f:V\to\R^p$ differentiable at $g(a)$, where $U,V$ are open. Then $F=f\circ g$ is differentiable at $a$ and
+\[F'(a)=f'(g(a))g'(a)=J_f(g(a))J_g(a).\]
+The matrix product has dimensions $(p\times m)(m\times n)=p\times n$.\end{theorem}
+\begin{proof}[Proof completion]
+Write $A=g'(a)$, $B=f'(g(a))$ and $k=g(a+h)-g(a)=Ah+r(h)$ with $\norm{r(h)}/\norm h\to0$. In particular $\norm k=O(\norm h)$ by the matrix bound. Differentiability of $f$ gives $f(g(a)+k)-f(g(a))=Bk+s(k)$ with $s(k)=o(\norm k)$ and $s(0)=0$. Therefore
+\[F(a+h)-F(a)-BAh=Br(h)+s(k).\]
+After division by $\norm h$, the first term tends to zero by the matrix bound. The second tends to zero because $\norm k=O(\norm h)$ and $s(k)=o(\norm k)$, with $k=0$ handled by $s(0)=0$. Thus $F'=BA$.\end{proof}
+\begin{example}Let $g(s,t)=(s+t,st)^T$ and $f(x,y)=x^2+y$. Then
+\[J_f(x,y)=(2x,1),\qquad J_g(s,t)=\begin{pmatrix}1&1\\t&s\end{pmatrix}.\]
+The chain rule gives
+\[J_{f\circ g}(s,t)=(2(s+t),1)\begin{pmatrix}1&1\\t&s\end{pmatrix}=(2s+3t,3s+2t).\]
+\end{example}
+\section{Inverse and implicit function theorems}
+\source{Lectures 35--36, handwritten pp. 88--91; one-dimensional precursor in Lecture 20}
+\subsection{Local inverses in multiple dimensions}
+\begin{lemma}[Singular derivative obstruction]
+Suppose $f:\Omega\subseteq\R^n\to\R^n$ is differentiable at $a$, invertible onto its image, and $\det J_f(a)=0$. Its inverse cannot be differentiable at $f(a)$ (in the usual sense on an open neighbourhood).
+\end{lemma}
+\begin{proof}If the inverse were differentiable there, the chain rule applied to $f^{-1}\circ f=\operatorname{id}$ would imply
+\[J_{f^{-1}}(f(a))J_f(a)=I_n.\]
+Taking determinants gives $\det J_{f^{-1}}(f(a))\cdot0=1$, a contradiction.\end{proof}
+\begin{theorem}[Inverse function theorem: point form]
+Let $\Omega\subseteq\R^n$ be open, let $f:\Omega\to\R^n$ be continuously differentiable near $a$, and assume $J_f(a)$ is invertible. There exist open neighbourhoods $U$ of $a$ and $V$ of $f(a)$ such that $f|_U:U\to V$ is bijective with differentiable inverse at $f(a)$. Moreover,
+\[J_{f^{-1}}(f(a))=J_f(a)^{-1}.\]
+\end{theorem}
+\begin{theorem}[Inverse function theorem: neighbourhood form]
+Under the same hypotheses, the neighbourhoods may be chosen so that the inverse $g:V\to U$ is continuously differentiable and
+\[J_g(y)=\big(J_f(g(y))\big)^{-1},\qquad y\in V.\]
+\end{theorem}
+\begin{note}The local existence proof is not included in the handwritten notes or the Second Half reference. The derivative identity follows immediately from the chain rule once existence and differentiability of the inverse are established. Local invertibility at every point does not imply global invertibility.\end{note}
+\begin{example}[Local but not global invertibility]
+Let $f(x,y)=(e^x\cos y,e^x\sin y)^T$. Then
+\[J_f(x,y)=\begin{pmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y\end{pmatrix},\qquad \det J_f(x,y)=e^{2x}>0.\]
+The Jacobian is continuous and nonsingular everywhere, hence $f$ is locally invertible at every point. But $f(0,0)=f(0,2\pi)=(1,0)^T$, so it is not globally injective.\end{example}
+\begin{example}[Derivative of a local inverse]
+Let $f(x,y)=(x^2y+xy,2xy+xy^2)^T$. At $(1,1)$, $f(1,1)=(2,3)^T$ and
+\[J_f(x,y)=\begin{pmatrix}2xy+y&x^2+x\\2y+y^2&2x+2xy\end{pmatrix},\quad J_f(1,1)=\begin{pmatrix}3&2\\3&4\end{pmatrix}.\]
+Its determinant is $6$, so the inverse function theorem gives a local inverse near $(2,3)$ and
+\[J_{f^{-1}}(2,3)=\frac16\begin{pmatrix}4&-2\\-3&3\end{pmatrix}.\]
+The map is not globally injective since $f(0,y)=(0,0)$ for all $y$.\end{example}
+\subsection{Implicit function theorem}
+\supp{Explicit theorem statement reconstructed from the applications in Lecture 36}
+\begin{theorem}[Implicit function theorem]
+Let $F:\Omega\subseteq\R^{n+m}\to\R^m$ be $C^1$ on an open neighbourhood of $(a,b)$, with $F(a,b)=0$. Partition the Jacobian according to $x\in\R^n$ and $y\in\R^m$:
+\[J_F(a,b)=\begin{pmatrix}D_xF(a,b)&D_yF(a,b)\end{pmatrix}.\]
+If $D_yF(a,b)$ is invertible, then there is a unique local $C^1$ function $g$ near $a$, with $g(a)=b$, such that $F(x,g(x))=0$ near $(a,b)$. Its derivative is
+\[Dg(x)=-\big(D_yF(x,g(x))\big)^{-1}D_xF(x,g(x)).\]
+\end{theorem}
+\begin{proof}[Derivation from the inverse function theorem]
+Define $H(x,y)=(x,F(x,y))$. At $(a,b)$ its derivative is the block matrix
+\[J_H(a,b)=\begin{pmatrix}I_n&0\\D_xF(a,b)&D_yF(a,b)\end{pmatrix}.\]
+It is invertible because $D_yF(a,b)$ is invertible. The inverse function theorem yields a local $C^1$ inverse of $H$, which necessarily has the form $H^{-1}(u,v)=(u,k(u,v))$. Taking $g(x)=k(x,0)$ yields the required function and local uniqueness. Differentiate $F(x,g(x))=0$:
+\[D_xF(x,g(x))+D_yF(x,g(x))Dg(x)=0.\]
+Solving for $Dg$ yields the formula. Continuity of the derivative allows us to restrict the neighbourhood so the $y$-block remains invertible.\end{proof}
+\begin{example}[One implicit equation]
+Let $F(x,y)=x^2+xy+y^2-3$. At $(1,1)$, $F=0$ and
+\[F_x=2x+y,\qquad F_y=x+2y,\qquad F_y(1,1)=3\ne0.\]
+Hence $F(x,y)=0$ locally defines $y=g(x)$ near $(1,1)$ with $g(1)=1$. The derivative is
+\[g'(1)=-\frac{F_x(1,1)}{F_y(1,1)}=-\frac33=-1.\]
+\end{example}
+\begin{example}[Two implicit equations]
+Consider the system
+\[x^2+y^2+(z-1)^3=-1,\qquad e^x+e^y+e^z=3.\]
+The point $(0,0,0)$ satisfies both equations. Can $y,z$ be expressed as functions of $x$ near zero? Define
+\[F(x,y,z)=\begin{pmatrix}x^2+y^2+(z-1)^3+1\\e^x+e^y+e^z-3\end{pmatrix}.\]
+Then
+\[J_F(x,y,z)=\begin{pmatrix}2x&2y&3(z-1)^2\\e^x&e^y&e^z\end{pmatrix},\qquad J_F(0,0,0)=\begin{pmatrix}0&0&3\\1&1&1\end{pmatrix}.\]
+Partition into blocks $A_x=(0,1)^T$ and $A_{yz}=\begin{pmatrix}0&3\\1&1\end{pmatrix}$. Since $\det A_{yz}=-3\ne0$, the implicit function theorem gives local differentiable functions $y(x),z(x)$ satisfying both equations and $y(0)=z(0)=0$. In addition,
+\[\begin{pmatrix}y'(0)\\z'(0)\end{pmatrix}=-A_{yz}^{-1}A_x=\begin{pmatrix}-1\\0\end{pmatrix}.\]
+The handwritten solution switches to $-(z+1)^3$, which is a different polynomial. Here the original equation at the top of the page is retained and differentiated as written; the local existence conclusion is unchanged.\end{example}
+\end{document}
